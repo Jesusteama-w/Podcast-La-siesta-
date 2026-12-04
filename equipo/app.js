@@ -23,8 +23,9 @@ const fCorta = s => { const d = parse(s); return d ? d.toLocaleDateString('es-AR
 
 const M = [
   { id: 'elias', n: 'Elías', c: '#FF3EA5' }, { id: 'flor', n: 'Flor', c: '#3EE06A' },
-  { id: 'tiago', n: 'Tiago', c: '#4A7BE0' }, { id: 'mel', n: 'Mel', c: '#FF8A2A' },
-  { id: 'cande', n: 'Cande', c: '#A98BFF' }, { id: 'anto', n: 'Anto', c: '#FFD23F' }
+  { id: 'tiago', n: 'Thiago', c: '#4A7BE0' }, { id: 'mel', n: 'Mel', c: '#FF8A2A' },
+  { id: 'cande', n: 'Cande', c: '#A98BFF' }, { id: 'anto', n: 'Anto', c: '#FFD23F' },
+  { id: 'rebe', n: 'Rebe', c: '#E07A5F' }
 ];
 const mem = id => M.find(m => m.id === id);
 const chip = id => { const m = mem(id); return m ? `<span class="chip" style="--c:${m.c}"><i>${m.n[0]}</i>${m.n}</span>` : ''; };
@@ -41,10 +42,11 @@ const tituloEv = e => str(e.titulo) || TIPOS[tipoDe(e)].n;
 /* Lo que hay que hacer antes de cada tipo de evento: [tarea, días respecto del evento, responsable] */
 const PLANTILLAS = {
   programa: [
-    ['Elegir el tema y los segmentos', -6, 'flor'], ['Guion listo y compartido', -3, 'elias'],
-    ['Confirmar panel e invitados', -3, 'flor'], ['Preparar la encuesta y el Top 3', -2, ''],
-    ['Avisar en redes y en el grupo', -1, ''], ['Actualizar gráficos y escenas de OBS', -1, 'tiago'],
-    ['Prueba de sonido y cámaras', 0, 'tiago']
+    ['Elegir el tema y quién va a mesa y a técnica', -7, 'flor'], ['Publicación 1 de 3 sobre el tema', -6, 'flor'],
+    ['Si el tema es sensible: invitar a un pastor o psicólogo', -6, 'flor'], ['Guion listo y compartido', -4, ''],
+    ['Publicación 2 de 3 sobre el tema', -4, 'flor'], ['Revisión del guion (coproducción y pastores)', -2, 'rebe'],
+    ['Confirmar adulto responsable y acompañante de técnica', -2, 'rebe'], ['Publicación 3 de 3 sobre el tema', -1, 'flor'],
+    ['Prueba de sonido y cámaras', 0, '']
   ],
   grabacion: [
     ['Definir el objetivo y qué se graba', -4, ''], ['Armar la lista de tomas', -2, ''],
@@ -272,7 +274,7 @@ function vInicio() {
       ${meet ? `<a class="btn ghost" href="${esc(meet)}" target="_blank" rel="noopener">Meet</a>` : ''}</div></section>`;
   } else {
     card = `<section class="prox"><span class="tipo" style="--c:var(--G)">Próximo programa</span><h2>Todavía no hay programas agendados</h2>
-      <p class="cuando">Cargá el próximo domingo y la app arma sola la lista de cosas para hacer antes.</p>
+      <p class="cuando">Cargá el próximo sábado y la app arma sola la lista de cosas para hacer antes.</p>
       <div class="fila"><button class="btn verde" data-crear="programa">Agendar programa</button></div></section>`;
   }
   $('#vista').innerHTML = `
@@ -340,7 +342,7 @@ function abrirEvento(id, tipo, fecha) {
   const e = id ? D.eventos.find(x => x.id === id) : null;
   if (id && !e) return toast('Ese evento ya no existe.');
   evEdit = e ? { ...e, cronograma: arr(e.cronograma).map(r => ({ ...r })), responsables: arr(e.responsables).slice() }
-    : { id: uid(), tipo: tipo || 'programa', titulo: '', fecha: fecha || hoy(), hora: tipo === 'programa' || !tipo ? '18:00' : '', fin: '', meet: '', lugar: '', objetivo: '', cronograma: [], responsables: [], nuevo: true };
+    : { id: uid(), tipo: tipo || 'programa', titulo: '', fecha: fecha || hoy(), hora: tipo === 'programa' || !tipo ? '16:00' : '', fin: tipo === 'programa' || !tipo ? '17:30' : '', meet: '', lugar: tipo === 'programa' || !tipo ? 'Estudio de Podcast Fe' : '', objetivo: '', cronograma: [], responsables: [], nuevo: true };
   pintarEvento();
   if (!$('#dlgEvento').open) $('#dlgEvento').showModal();
 }
@@ -359,7 +361,7 @@ function pintarEvento() {
       <div class="campo"><label for="evLugar">Lugar</label><input id="evLugar" value="${esc(e.lugar)}" placeholder="Meet, la iglesia, casa de Flor…" maxlength="120"></div>
     </div>
     <div class="campo"><label for="evMeet">Link de Meet (si lo dejás vacío se usa el del grupo)</label><input id="evMeet" type="url" value="${esc(e.meet)}" placeholder="https://meet.google.com/…"></div>
-    <div class="campo"><label for="evObj">Objetivo: ¿para qué hacemos esto?</label><textarea id="evObj" maxlength="2000" placeholder="Ej: grabar 3 clips cortos para promocionar el programa del domingo">${esc(e.objetivo)}</textarea></div>
+    <div class="campo"><label for="evObj">Objetivo: ¿para qué hacemos esto?</label><textarea id="evObj" maxlength="2000" placeholder="Ej: grabar 3 clips cortos para promocionar el programa del sábado">${esc(e.objetivo)}</textarea></div>
     <div class="campo"><label>Responsables</label><div class="miembros">${M.map(m => `<label><input type="checkbox" value="${m.id}"${e.responsables.includes(m.id) ? ' checked' : ''}><i style="--c:${m.c}">${m.n[0]}</i>${m.n}</label>`).join('')}</div></div>
     <div class="bloque"><h3>Cronograma: qué hacemos, cuándo y quién</h3>
       <div class="crono" id="evCrono">${e.cronograma.map((r, i) => filaCrono(r, i)).join('') || '<p class="muted" style="margin:0 0 8px">Sumá los pasos: hora, qué se hace o se graba y quién se encarga.</p>'}</div>
@@ -478,7 +480,7 @@ function vGuiones(forzar) {
 document.addEventListener('input', ev => { if (ev.target.id === 'gBus') { busca = ev.target.value; vGuiones(); } });
 
 /* plantilla del guion, basada en guion/plantilla-guion.md */
-const PLANTILLA_GUION = `<h1>La Santa Siesta #__: (tema)</h1><p><b>Fecha:</b> __ · <b>Duración:</b> 60 min · <b>Moderación:</b> Elías</p>
+const PLANTILLA_GUION = `<h1>La Santa Siesta #__: (tema)</h1><p><b>Sábado</b> __ · 16:00 a 17:30 · <b>Mesa:</b> __ · <b>Técnica:</b> __</p>
 <h2>0. Antes del vivo</h2><ul class="chk"><li>Prueba de sonido</li><li>Escenas de OBS listas</li><li>Encuesta cargada</li></ul>
 <h2>1. Apertura (5 min)</h2><p>Elías saluda, presenta el tema y al panel.</p>
 <h2>2. Ping-pong (10 min)</h2><ul><li>Pregunta rápida 1</li><li>Pregunta rápida 2</li></ul>
@@ -486,7 +488,7 @@ const PLANTILLA_GUION = `<h1>La Santa Siesta #__: (tema)</h1><p><b>Fecha:</b> __
 <h2>4. Top 3 (10 min)</h2><ol><li>…</li><li>…</li><li>…</li></ol>
 <h2>5. Confesiones (10 min)</h2><p>Mensajes del chat o anónimos.</p>
 <h2>6. Encuesta y recap (5 min)</h2><p>Resultado de la encuesta y resumen en 3 frases.</p>
-<h2>7. Cierre (5 min)</h2><p>Versículo o reflexión, agradecer, avisar el próximo programa.</p>`;
+<h2>7. Cierre (5 min)</h2><p>Versículo o reflexión, agradecer, avisar el próximo programa.</p><p><i>Si el tema fue sensible: compartir a dónde pedir ayuda.</i></p>`;
 
 /* limpieza de HTML: solo formato de texto */
 const OK_TAGS = new Set('B STRONG I EM U S STRIKE H1 H2 H3 P DIV BR UL OL LI BLOCKQUOTE SPAN MARK FONT'.split(' '));

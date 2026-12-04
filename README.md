@@ -1,6 +1,6 @@
 # La Santa Siesta
 
-Podcast en vivo de seis adolescentes para el canal de Podcafé.
+Podcast en vivo de seis adolescentes para el canal de Podcast Fe (sábados de 16 a 17:30).
 
 - `index.html`: entrada del sitio; lleva directo a la app del equipo (`equipo/`).
 - `manual-marca.html`: manual de marca anterior (ya no aparece en la página).

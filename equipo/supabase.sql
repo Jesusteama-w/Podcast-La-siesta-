@@ -4,7 +4,7 @@
 -- 1. Quiénes son del equipo. Solo estos mails pueden entrar a la app.
 create table if not exists public.miembros (
   email text primary key,
-  integrante text not null check (integrante in ('elias','flor','tiago','mel','cande','anto'))
+  integrante text not null check (integrante in ('elias','flor','tiago','mel','cande','anto','rebe'))
 );
 
 -- 2. Todos los datos de la app (eventos, tareas, guiones, pizarrones, ajustes).
@@ -67,5 +67,6 @@ exception when duplicate_object then null; end $$;
 --   ('tiago@ejemplo.com','tiago'),
 --   ('mel@ejemplo.com','mel'),
 --   ('cande@ejemplo.com','cande'),
---   ('anto@ejemplo.com','anto')
+--   ('anto@ejemplo.com','anto'),
+--   ('rebe@ejemplo.com','rebe')
 -- on conflict (email) do update set integrante = excluded.integrante;
