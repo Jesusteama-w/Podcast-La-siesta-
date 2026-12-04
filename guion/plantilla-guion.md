@@ -10,8 +10,8 @@ Invitados (si hay): _Nombre (a qué se dedica)_
 
 | Integrante | Color | En este vivo |
 | --- | --- | --- |
-| Elías Isaac Martínez de los Santos | Rosa `#FF2D8A` | Moderación |
-| Florencia Ailén Ludueña (Flor) | Lima `#B5D334` | Producción, panel y humor |
+| Elías Isaac Martínez de los Santos | Rosa `#FF3EA5` | Moderación |
+| Florencia Ailén Ludueña (Flor) | Verde `#3EE06A` | Producción, panel y humor |
 | Tiago Romero Vesco | Azul `#4A7BE0` | Técnica (OBS), panel y humor |
 | Melanie Estefanía Peralta (Mel) | Naranja `#FF8A2A` | Panel y humor |
 | Candela Zapellas (Cande) | Lila `#A98BFF` | Panel |

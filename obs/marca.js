@@ -1,12 +1,12 @@
 /* La Santa Siesta: piezas de marca en SVG, compartidas por el manual y los gráficos del vivo.
    Editá INTEGRANTES y PROXIMO_VIVO acá y se actualiza todo. */
 (function(){
-const C={plum:'#3B0A33',pink:'#FF2D8A',lime:'#B5D334',cream:'#FFF6E6',blue:'#4A7BE0'};
+const C={plum:'#0B4F27',pink:'#FF3EA5',lime:'#3EE06A',cream:'#FFF6E6',blue:'#4A7BE0'};
 const F={disp:"'Lilita One','Arial Black',sans-serif",scr:"'Shrikhand','Arial Black',cursive",txt:"'Outfit',system-ui,sans-serif"};
 
 const INTEGRANTES=[
-  {id:'elias',corto:'Elías',nombre:'Elías Martínez',completo:'Elías Isaac Martínez de los Santos',rol:'Moderación · Dirección creativa · Técnica',color:'#FF2D8A'},
-  {id:'flor',corto:'Flor',nombre:'Flor Ludueña',completo:'Florencia Ailén Ludueña',rol:'Producción · Dirección creativa · Humor',color:'#B5D334'},
+  {id:'elias',corto:'Elías',nombre:'Elías Martínez',completo:'Elías Isaac Martínez de los Santos',rol:'Moderación · Dirección creativa · Técnica',color:'#FF3EA5'},
+  {id:'flor',corto:'Flor',nombre:'Flor Ludueña',completo:'Florencia Ailén Ludueña',rol:'Producción · Dirección creativa · Humor',color:'#3EE06A'},
   {id:'tiago',corto:'Tiago',nombre:'Tiago Romero',completo:'Tiago Romero Vesco',rol:'Panel · Técnica · Humor',color:'#4A7BE0'},
   {id:'mel',corto:'Mel',nombre:'Mel Peralta',completo:'Melanie Estefanía Peralta',rol:'Panel · Humor',color:'#FF8A2A'},
   {id:'cande',corto:'Cande',nombre:'Cande Zapellas',completo:'Candela Zapellas',rol:'Panel',color:'#A98BFF'},
@@ -50,10 +50,10 @@ function swoosh(d,o={}){
 
 /* Logo principal (sticker apilado) */
 function logo(o={}){
-  const t=o.theme||'color'; // color | mono-crema | mono-ciruela
+  const t=o.theme||'color'; // color | mono-crema | mono-verde
   let a=C.cream,b=C.pink,g=C.lime,l=C.plum,e=C.cream;
   if(t==='mono-crema'){a=b=g=C.cream;l=C.plum;e=null;}
-  if(t==='mono-ciruela'){a=b=g=C.plum;l=C.cream;e=null;}
+  if(t==='mono-verde'){a=b=g=C.plum;l=C.cream;e=null;}
   return `<svg viewBox="0 0 760 440" role="img" aria-label="La Santa Siesta" class="lss-logo">
    <g class="p-sw">${swoosh('M170 392 Q380 362 600 378',{fill:g,line:l,edge:e})}</g>
    <g class="p-cr">${cross(120,96,1.25,{fill:g,line:l,edge:e})}</g>
@@ -105,7 +105,7 @@ function ficha(m,o={}){
   return `<span class="ficha" style="--c:${m.color}"><span class="f-c">${m.corto[0]}</span>${n}</span>`;
 }
 const fichaCSS=`.ficha{display:inline-flex;flex-direction:column;align-items:center;gap:10px}
-.f-c{width:var(--fs,120px);height:var(--fs,120px);border-radius:50%;background:var(--c);color:#3B0A33;display:grid;place-items:center;font:calc(var(--fs,120px)*.56)/1 'Lilita One',sans-serif;border:calc(var(--fs,120px)*.06) solid #3B0A33;box-shadow:0 0 0 calc(var(--fs,120px)*.06) #FFF6E6}
+.f-c{width:var(--fs,120px);height:var(--fs,120px);border-radius:50%;background:var(--c);color:#0B4F27;display:grid;place-items:center;font:calc(var(--fs,120px)*.56)/1 'Lilita One',sans-serif;border:calc(var(--fs,120px)*.06) solid #0B4F27;box-shadow:0 0 0 calc(var(--fs,120px)*.06) #FFF6E6}
 .f-n{font:800 calc(var(--fs,120px)*.3)/1 'Outfit',sans-serif;color:#FFF6E6}`;
 window.LSS={C,F,INTEGRANTES,PROXIMO_VIVO,ficha,fichaCSS,st,mic,cross,zzz,swoosh,logo,submarca,sello,almohada};
 {const z=document.createElement('style');z.textContent=fichaCSS;document.head.appendChild(z);}

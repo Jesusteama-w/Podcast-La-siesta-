@@ -6,11 +6,11 @@
 <style>
 /* VOICE  occasion: un manual de marca juvenil, con la energía de una hoja de stickers
    IDEA   la plancha de stickers + la pantalla del vivo: todo se ve como va a salir al aire
-   PICTURE el logo sticker gigante sobre ciruela, y los gráficos del vivo funcionando en marcos 16:9
-   COLOUR ciruela de fondo, rosa chicle y lima como trabajo, crema como papel
+   PICTURE el logo sticker gigante sobre verde, y los gráficos del vivo funcionando en marcos 16:9
+   COLOUR verde bosque de fondo, verde eléctrico y rosa chicle como trabajo, crema como papel
    TYPE   Lilita One (títulos) + Shrikhand (acentos) + Outfit (texto)
-   LAYOUT franja ciruela con logo y equipo; luego bandas que alternan crema y ciruela; en el teléfono se apila */
-:root{color-scheme:light;--plum:#3B0A33;--plum2:#2A0624;--pink:#FF2D8A;--lime:#B5D334;--cream:#FFF6E6;--paper:#FFFBF3;--ink:#3B0A33;--muted:#6E4A66;--disp:'Lilita One','Arial Black',sans-serif;--scr:'Shrikhand','Arial Black',cursive;--txt:'Outfit',system-ui,sans-serif}
+   LAYOUT franja verde con logo y equipo; luego bandas que alternan crema y verde; en el teléfono se apila */
+:root{color-scheme:light;--plum:#0B4F27;--plum2:#073D1D;--pink:#FF3EA5;--lime:#3EE06A;--cream:#FFF6E6;--paper:#F7FFF5;--ink:#0B4F27;--muted:#476452;--disp:'Lilita One','Arial Black',sans-serif;--scr:'Shrikhand','Arial Black',cursive;--txt:'Outfit',system-ui,sans-serif}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px}
 body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 var(--txt);overflow-x:clip}
@@ -22,10 +22,10 @@ p{margin:.4em 0}
 .band{padding:clamp(32px,5vw,72px) max(5vw,16px)}
 .in{max-width:1240px;margin:0 auto}
 .dark{background:var(--plum);color:var(--cream)}
-.dark .lead,.dark .muted{color:#E9D6E4}
+.dark .lead,.dark .muted{color:#D9F2DF}
 .lead{font-size:19px;max-width:62ch}
 .muted{color:var(--muted)}
-.hero{background:radial-gradient(circle,rgba(255,45,138,.22) 2px,transparent 2.5px) 0 0/26px 26px,var(--plum);color:var(--cream);padding-bottom:40px}
+.hero{background:radial-gradient(circle,rgba(62,224,106,.22) 2px,transparent 2.5px) 0 0/26px 26px,var(--plum);color:var(--cream);padding-bottom:40px}
 .hero .in{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
 .hero h1{font-size:clamp(36px,4.6vw,52px);margin-bottom:14px}
 .hero .lss{filter:drop-shadow(0 14px 0 rgba(0,0,0,.18))}
@@ -40,7 +40,7 @@ p{margin:.4em 0}
 .prio li::before{content:counter(p);position:absolute;left:14px;top:14px;width:42px;height:42px;border-radius:50%;background:var(--pink);color:var(--cream);font:24px/42px var(--disp);text-align:center}
 .prio b{display:block;font-size:18px}
 .tag{display:inline-block;font:800 13px/1 var(--txt);padding:5px 10px;border-radius:99px;margin-top:6px}
-.ok{background:var(--lime);color:var(--plum)}.wip{background:#FFE1EF;color:#8A0E48}.next{background:#EEE3EC;color:var(--muted)}
+.ok{background:var(--lime);color:var(--plum)}.wip{background:#FFE0F0;color:#9E0B57}.next{background:#E2EFE5;color:var(--muted)}
 .logos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px;margin-top:20px}
 .lg{border-radius:22px;padding:22px;display:grid;place-items:center;aspect-ratio:4/3;position:relative;border:3px solid var(--plum)}
 .lg>div{width:100%}.lg.sm>div{width:62%}
@@ -77,7 +77,7 @@ p{margin:.4em 0}
 .ed{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);margin-top:20px;align-items:start}
 @media(max-width:760px){.ed,.hero .in{grid-template-columns:minmax(0,1fr)}}
 .ed ol{padding-left:22px;margin:0}.ed li{margin-bottom:10px}
-.mini{aspect-ratio:16/9;border-radius:18px;position:relative;overflow:hidden;border:4px solid var(--plum);background:linear-gradient(135deg,#6B2A60,#2A0624)}
+.mini{aspect-ratio:16/9;border-radius:18px;position:relative;overflow:hidden;border:4px solid var(--plum);background:linear-gradient(135deg,#1C8A47,#073D1D)}
 .mini .q{position:absolute;left:5%;top:9%;width:58%;font:clamp(22px,3.6vw,40px)/1.02 var(--disp);color:var(--cream);-webkit-text-stroke:5px var(--plum);paint-order:stroke;text-shadow:4px 4px 0 var(--pink)}
 .mini .q em{font-style:normal;color:var(--lime)}
 .mini .caras{position:absolute;right:4%;bottom:0;width:36%;height:78%;display:flex;align-items:flex-end;gap:2%}
@@ -97,7 +97,7 @@ p{margin:.4em 0}
 table{border-collapse:collapse;margin-top:16px;font-size:15px;min-width:560px}
 th,td{text-align:left;padding:9px 14px 9px 0;border-bottom:2px solid rgba(255,246,230,.18);vertical-align:top}
 th{font:800 14px var(--txt);color:var(--lime)}
-footer{background:var(--plum2);color:#E9D6E4;font-size:14px}
+footer{background:var(--plum2);color:#D9F2DF;font-size:14px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 </style></head>
 <body>
@@ -130,11 +130,11 @@ footer{background:var(--plum2);color:#E9D6E4;font-size:14px}
 
 <section class="band dark" id="logo"><div class="in">
  <h2>Logo</h2>
- <p class="lead">Un sistema de cuatro piezas, como los tableros de marca que nos inspiraron: un logo principal, una submarca, un sello y una versión horizontal. Sale de su propuesta ciruela, rosa y lima, ordenada y simplificada.</p>
+ <p class="lead">Un sistema de cuatro piezas, como los tableros de marca que nos inspiraron: un logo principal, una submarca, un sello y una versión horizontal. Sale de su propuesta de stickers, pasada al verde elegido.</p>
  <div class="logos">
-  <div class="lg pl"><div data-lss="logo"></div><span>Principal sobre ciruela</span></div>
+  <div class="lg pl"><div data-lss="logo"></div><span>Principal sobre verde bosque</span></div>
   <div class="lg cr"><div data-lss="logo"></div><span>Principal sobre crema</span></div>
-  <div class="lg pk"><div data-lss="logo" data-theme="mono-ciruela"></div><span>Un solo color, para remeras y sellos</span></div>
+  <div class="lg pk"><div data-lss="logo" data-theme="mono-verde"></div><span>Un solo color, para remeras y sellos</span></div>
   <div class="lg cr sm"><div data-lss="submarca"></div><span>Submarca: foto de perfil y favicon</span></div>
   <div class="lg li sm"><div data-lss="sello"></div><span>Sello: gorras, parches, cierre de clips</span></div>
   <div class="lg pl"><div data-lss="almohada"></div><span>Almohada: banner y pantalla de pausa</span></div>
@@ -151,12 +151,12 @@ footer{background:var(--plum2);color:#E9D6E4;font-size:14px}
 
 <section class="band" id="color"><div class="in">
  <h2>Colores</h2>
- <p class="lead">Cuatro colores de marca. Ciruela manda, rosa y lima hacen el trabajo, crema es el papel.</p>
+ <p class="lead">Cuatro colores de marca. El verde es nuestro color en la grilla de Podcafé (rojo, azul, naranja y amarillo ya son de los otros programas). El rosa es el acento y el crema es el papel.</p>
  <div class="sw">
-  <div style="background:#3B0A33;color:#FFF6E6"><b>Ciruela</b><code>#3B0A33</code><br>Fondos, contornos y texto sobre claro.</div>
-  <div style="background:#FF2D8A;color:#3B0A33"><b>Rosa chicle</b><code>#FF2D8A</code><br>"Siesta", lo importante, el EN VIVO.</div>
-  <div style="background:#B5D334;color:#3B0A33"><b>Lima</b><code>#B5D334</code><br>Cruz, subrayado, cintas y botones.</div>
-  <div style="background:#FFF6E6;color:#3B0A33"><b>Crema</b><code>#FFF6E6</code><br>Texto sobre ciruela y borde de sticker.</div>
+  <div style="background:#3EE06A;color:#0B4F27"><b>Verde eléctrico</b><code>#3EE06A</code><br>El color del programa: grilla, miniaturas, cintas y acentos.</div>
+  <div style="background:#0B4F27;color:#FFF6E6"><b>Verde bosque</b><code>#0B4F27</code><br>Fondos del vivo, contornos y texto sobre claro.</div>
+  <div style="background:#FF3EA5;color:#0B4F27"><b>Rosa chicle</b><code>#FF3EA5</code><br>"Siesta" y lo importante. Es el opuesto del verde: hace saltar todo.</div>
+  <div style="background:#FFF6E6;color:#0B4F27"><b>Crema</b><code>#FFF6E6</code><br>Texto sobre verde y borde de sticker.</div>
  </div>
  <h3 style="margin-top:34px">Un color por integrante</h3>
  <p class="muted">Como en el guion de La Previa, cada uno tiene su color: se usa en su zócalo, su ficha y, si quieren, en algo de la ropa del día.</p>
@@ -183,15 +183,15 @@ footer{background:var(--plum2);color:#E9D6E4;font-size:14px}
  <h2>El guion, con sus gráficos</h2>
  <p class="lead">Tomando la estructura de La Previa #38: qué pieza sale en cada bloque y quién la dispara. Tiago en la consola mientras Elías modera, así nadie hace dos cosas a la vez.</p>
  <div class="linea">
-  <div style="--c:#B5D334"><b>Sala de espera</b>Empezamos en + encuesta<br><i>10 min antes</i></div>
-  <div style="--c:#FF2D8A"><b>Intro</b>8 segundos<br><i>Tiago</i></div>
+  <div style="--c:#3EE06A"><b>Sala de espera</b>Empezamos en + encuesta<br><i>10 min antes</i></div>
+  <div style="--c:#FF3EA5"><b>Intro</b>8 segundos<br><i>Tiago</i></div>
   <div style="--c:#4A7BE0"><b>Presentación</b>Zócalo de cada uno<br><i>Elías da el pie</i></div>
-  <div style="--c:#B5D334"><b>Ping-pong</b>Cortina<br><i>Elías</i></div>
-  <div style="--c:#FF2D8A"><b>Debate</b>Cortina + encuesta<br><i>Panel</i></div>
+  <div style="--c:#3EE06A"><b>Ping-pong</b>Cortina<br><i>Elías</i></div>
+  <div style="--c:#FF3EA5"><b>Debate</b>Cortina + encuesta<br><i>Panel</i></div>
   <div style="--c:#4A7BE0"><b>Top 3</b>Cortina cada puesto<br><i>Humor: Flor, Tiago, Mel</i></div>
   <div style="--c:#A98BFF"><b>Confesiones</b>Cortina + chat<br><i>Panel</i></div>
   <div style="--c:#FFD23F"><b>Recap</b>Cortina<br><i>Cada 15 min</i></div>
-  <div style="--c:#FF2D8A"><b>Cierre</b>10 segundos<br><i>Tiago</i></div>
+  <div style="--c:#FF3EA5"><b>Cierre</b>10 segundos<br><i>Tiago</i></div>
  </div>
  <p class="muted" style="margin-top:14px">El guion modelo completo, con roles, está en el repositorio: <code>guion/plantilla-guion.md</code>.</p>
 </div></section>
@@ -204,7 +204,7 @@ footer{background:var(--plum2);color:#E9D6E4;font-size:14px}
     <li><b>Cortes rápidos.</b> En clips, nada de silencios de más de medio segundo.</li>
     <li><b>Zoom de golpe</b> (110 a 120 %) en el remate de un chiste o una frase fuerte. Uno por idea, no en cada oración.</li>
     <li><b>Stickers que entran saltando:</b> zzz, cruz, micrófono, la ficha de quien habla. Duran menos de un segundo.</li>
-    <li><b>Subtítulos</b> en Outfit 800, blancos con contorno ciruela; la palabra clave en lima. Máximo 5 palabras por pantalla.</li>
+    <li><b>Subtítulos</b> en Outfit 800, blancos con contorno verde bosque; la palabra clave en verde eléctrico. Máximo 5 palabras por pantalla.</li>
     <li><b>Transiciones</b> con la cortina de segmento, nunca las de fábrica del editor (estrellas, cubos, fundidos raros).</li>
     <li><b>Sonidos:</b> un "pop" para los stickers, un timbre para el RIIING de la intro. Siempre por debajo de las voces.</li>
     <li><b>Miniatura:</b> la pregunta del día en grande, como mucho 6 palabras, con las caras a la derecha y el logo abajo.</li>
@@ -213,7 +213,7 @@ footer{background:var(--plum2);color:#E9D6E4;font-size:14px}
   <div>
    <div class="mini" aria-label="Boceto de miniatura">
     <div class="q">¿Se puede ser cristiano y <em>vivir en TikTok?</em></div>
-    <div class="caras"><span style="--c:#FF2D8A;--h:80%"></span><span style="--c:#B5D334;--h:92%"></span><span style="--c:#4A7BE0;--h:72%"></span></div>
+    <div class="caras"><span style="--c:#FF3EA5;--h:80%"></span><span style="--c:#3EE06A;--h:92%"></span><span style="--c:#4A7BE0;--h:72%"></span></div>
     <div class="lg2" data-lss="logo"></div>
    </div>
    <p class="muted" style="font-size:14px">Boceto con tema de ejemplo. Las formas de color son el lugar de las fotos recortadas.</p>

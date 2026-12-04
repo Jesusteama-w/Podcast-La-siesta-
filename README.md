@@ -8,4 +8,4 @@ Podcast en vivo de seis adolescentes para el canal de Podcafé.
 - `guion/plantilla-guion.md`: guion modelo con roles y en qué momento sale cada gráfico.
 
 Tipografías (Google Fonts, gratis): Lilita One, Shrikhand, Outfit.
-Colores: ciruela `#3B0A33`, rosa `#FF2D8A`, lima `#B5D334`, crema `#FFF6E6`.
+Colores: verde eléctrico `#3EE06A`, verde bosque `#0B4F27`, rosa chicle `#FF3EA5`, crema `#FFF6E6`.

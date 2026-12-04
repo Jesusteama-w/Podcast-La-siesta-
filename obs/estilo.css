@@ -1,11 +1,11 @@
 /* La Santa Siesta: base de los gráficos del vivo (1920×1080) */
 @import url('https://fonts.googleapis.com/css2?family=Lilita+One&family=Shrikhand&family=Outfit:wght@400;600;800&display=swap');
-:root{--plum:#3B0A33;--plum2:#2A0624;--pink:#FF2D8A;--lime:#B5D334;--cream:#FFF6E6;--disp:'Lilita One','Arial Black',sans-serif;--scr:'Shrikhand','Arial Black',cursive;--txt:'Outfit',system-ui,sans-serif}
+:root{--plum:#0B4F27;--plum2:#073D1D;--pink:#FF3EA5;--lime:#3EE06A;--cream:#FFF6E6;--disp:'Lilita One','Arial Black',sans-serif;--scr:'Shrikhand','Arial Black',cursive;--txt:'Outfit',system-ui,sans-serif}
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;overflow:hidden;background:transparent}
 body.fondo{background:var(--plum)}
 .stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center;font-family:var(--txt);color:var(--cream);overflow:hidden}
-.puntos{position:absolute;inset:0;background:radial-gradient(circle,rgba(255,45,138,.22) 3px,transparent 3.5px) 0 0/34px 34px,var(--plum)}
+.puntos{position:absolute;inset:0;background:radial-gradient(circle,rgba(62,224,106,.22) 3px,transparent 3.5px) 0 0/34px 34px,var(--plum)}
 .cinta{position:absolute;left:0;right:0;height:96px;background:var(--lime);color:var(--plum);font:64px/96px var(--disp);white-space:nowrap;overflow:hidden;border-block:8px solid var(--plum)}
 .cinta span{display:inline-block;animation:cinta 22s linear infinite;padding-left:0}
 @keyframes cinta{to{transform:translateX(-50%)}}

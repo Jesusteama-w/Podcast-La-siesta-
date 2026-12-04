@@ -10,7 +10,7 @@
    COLOUR fondo gris cálido neutro; los colores de cada programa mandan
    TYPE   Lilita One para títulos + Outfit para texto; cada logo con su letra
    LAYOUT título, tira y botones de color arriba; debajo análisis y recomendación en columnas */
-:root{color-scheme:light;--bg:#F3F1EC;--ink:#1B1B1B;--muted:#5B5853;--ours:#7B2FF7;--ourInk:#fff;--acc:#C6F432}
+:root{color-scheme:light;--bg:#F3F1EC;--ink:#1B1B1B;--muted:#5B5853;--ours:#3EE06A;--ourInk:#fff;--acc:#C6F432}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 'Outfit',system-ui,sans-serif;overflow-x:clip}
 .band{padding:clamp(28px,4.5vw,60px) max(5vw,16px)}
@@ -47,13 +47,13 @@ h3{font-size:22px;margin-bottom:6px}
 .show{background:#fff;border-radius:16px;padding:18px;border-top:10px solid var(--c)}
 .show p{margin:0;font-size:15px;color:var(--muted)}
 .show .k{font-weight:800;color:var(--ink);font-size:14px;margin-top:8px}
-.reco{background:#7B2FF7;color:#fff}
+.reco{background:#3EE06A;color:#0B4F27}
 .reco .in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
 @media(max-width:760px){.reco .in{grid-template-columns:minmax(0,1fr)}}
 .reco p{font-size:18px;margin:.5em 0}
-.reco .lead{color:#EDE3FF}
+.reco .lead{color:#0B4F27}
 .sws{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.sw{border-radius:16px;padding:58px 14px 12px;font-size:14px;border:2px solid rgba(255,255,255,.5)}
+.sw{border-radius:16px;padding:58px 14px 12px;font-size:14px;border:2px solid #0B4F27}
 .sw b{display:block;font:20px 'Lilita One'}
 .big{background:#fff;border-radius:20px;padding:26px 18px;text-align:center;color:var(--ink);margin-top:14px}
 .big .a{font:28px/1 'Lilita One';color:#1B1B1B}
@@ -61,14 +61,14 @@ h3{font-size:22px;margin-bottom:6px}
 .big .b span{color:#FF3EA5}
 .avoid{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:10px}
 .avoid li{padding-left:30px;position:relative}
-.avoid li::before{content:'✕';position:absolute;left:0;font-weight:800;color:#C0262D}
-.ok li::before{content:'✓';color:#2E7D32}
+.avoid li::before{content:'✕';position:absolute;left:0;font-weight:800;color:#B0004F}
+.ok li::before{content:'✓';color:#0B4F27}
 footer{background:#1B1B1B;color:#ddd;font-size:14px}
 </style></head>
 <body>
 <header class="band"><div class="in">
- <h1>Violeta: el color que le falta a la grilla de Podcafé</h1>
- <p class="lead">Los otros cuatro programas ya ocupan rojo, azul, naranja y amarillo. Tocá los colores para ver cómo quedaría nuestro domingo al lado de ellos.</p>
+ <h1>Verde: el color de La Santa Siesta en la grilla de Podcafé</h1>
+ <p class="lead">Los otros cuatro programas ya ocupan rojo, azul, naranja y amarillo. Elegimos el verde, el único color fuerte libre. Tocá las opciones para compararlo.</p>
  <div class="strip" id="strip"></div>
  <div class="opts" role="group" aria-label="Color de La Santa Siesta"><span>Nuestro color:</span><div id="opts" style="display:contents"></div></div>
  <p class="verdict" id="verdict" aria-live="polite"></p>
@@ -89,27 +89,27 @@ footer{background:#1B1B1B;color:#ddd;font-size:14px}
 
 <section class="band reco"><div class="in">
  <div>
-  <h2>Nuestra recomendación</h2>
-  <p class="lead">Violeta eléctrico de fondo, con lima y rosa chicle como acentos, y un logo de letras redondas y gordas.</p>
+  <h2>La paleta elegida</h2>
+  <p class="lead">Verde eléctrico para la grilla y las redes, verde bosque para los fondos del vivo, y rosa chicle como acento.</p>
   <ul class="avoid ok">
-   <li><b>Es el único color libre que resalta.</b> Es el opuesto del amarillo de La Previa, que va justo antes, así que salta a la vista.</li>
-   <li><b>Es juvenil sin ser infantil.</b> Viene de su primera propuesta ciruela, rosa y lima, pero más brillante para la grilla.</li>
-   <li><b>Letras redondas y gordas</b> (como la opción 3, burbujas, o el sticker del manual): ningún otro programa las usa.</li>
-   <li><b>El texto blanco sobre violeta se lee bien</b>, igual que en los otros programas.</li>
+   <li><b>Ningún otro programa usa verde.</b> En la grilla, nuestro domingo se distingue al instante.</li>
+   <li><b>Es un verde frío, no lima,</b> así no se mezcla con el amarillo de La Previa, que va justo antes.</li>
+   <li><b>El rosa es el opuesto del verde:</b> en "Siesta" y en lo importante, hace saltar todo.</li>
+   <li><b>Letras redondas y gordas</b>, que ningún otro programa usa.</li>
   </ul>
   <ul class="avoid" style="margin-top:16px">
-   <li>Beige: en la grilla es el que menos se ve.</li>
+   <li>Sobre el verde eléctrico, el texto va en verde bosque, no en blanco: en blanco no se lee.</li>
    <li>Pixel, condensada en dos tonos o cursiva: ya son de otros programas.</li>
   </ul>
  </div>
  <div>
   <div class="sws">
-   <div class="sw" style="background:#7B2FF7"><b>Violeta eléctrico</b>#7B2FF7 · fondo</div>
-   <div class="sw" style="background:#C6F432;color:#1B1B1B"><b>Lima</b>#C6F432 · acento</div>
-   <div class="sw" style="background:#FF3EA5"><b>Rosa chicle</b>#FF3EA5 · acento</div>
-   <div class="sw" style="background:#fff;color:#1B1B1B"><b>Blanco</b>#FFFFFF · franja y texto</div>
+   <div class="sw" style="background:#3EE06A;color:#0B4F27"><b>Verde eléctrico</b>#3EE06A · grilla y redes</div>
+   <div class="sw" style="background:#0B4F27;color:#fff"><b>Verde bosque</b>#0B4F27 · fondos y texto</div>
+   <div class="sw" style="background:#FF3EA5;color:#0B4F27"><b>Rosa chicle</b>#FF3EA5 · acento</div>
+   <div class="sw" style="background:#FFF6E6;color:#0B4F27"><b>Crema</b>#FFF6E6 · papel y bordes</div>
   </div>
-  <div class="big"><div class="a">La Santa</div><div class="b">Sies<span>ta</span></div></div>
+  <div class="big"><div class="a" style="color:#0B4F27">La Santa</div><div class="b" style="color:#0B4F27">Sies<span>ta</span></div></div>
  </div>
 </div></section>
 <footer class="band"><div class="in">Simulación hecha a partir de la grilla de Podcafé que compartieron.</div></footer>
@@ -122,10 +122,10 @@ const S=[
  {c:'#F2B632',d:'Sábado',h:'08:00hs',lg:'<span class="l-pv" style="color:#1B1B1B">LA<span>PREVIA</span></span>'}
 ];
 const O=[
- {lc:'#7B2FF7',n:'Violeta',c:'#7B2FF7',t:'#fff',v:'<b>Violeta:</b> el único que no se parece a ninguno y es el opuesto del amarillo de al lado. Es el que más resalta.'},
- {lc:'#E0157A',n:'Rosa chicle',c:'#FF2D8A',t:'#fff',v:'<b>Rosa chicle:</b> resalta mucho y es muy adolescente, pero queda cerca del rojo de Talk Tea.'},
- {lc:'#4D7A00',n:'Verde lima',c:'#9CD62B',t:'#1B1B1B',v:'<b>Verde lima:</b> nadie lo usa y tiene mucha energía, pero al lado del amarillo se mezcla un poco, y el texto tiene que ir en negro.'},
- {lc:'#0B8A7E',n:'Turquesa',c:'#10B5A6',t:'#fff',v:'<b>Turquesa:</b> fresco y libre, aunque se lee más tranquilo que juvenil.'},
+ {lc:'#0B4F27',n:'Verde (elegido)',c:'#3EE06A',t:'#0B4F27',v:'<b>Verde eléctrico:</b> el elegido. Nadie más lo usa, y al ser un verde frío no se mezcla con el amarillo de La Previa. Lleva el texto en verde bosque.'},
+ {lc:'#4D7A00',n:'Verde lima',c:'#9CD62B',t:'#1B1B1B',v:'<b>Verde lima:</b> más amarillento. Al lado del amarillo de La Previa se mezcla; por eso elegimos el verde eléctrico.'},
+ {lc:'#0B4F27',n:'Verde bosque',c:'#0B4F27',t:'#fff',v:'<b>Verde bosque:</b> se lee muy bien con texto blanco, pero en la grilla queda oscuro y serio. Lo usamos para los fondos del vivo, no para la grilla.'},
+ {lc:'#7B2FF7',n:'Violeta',c:'#7B2FF7',t:'#fff',v:'<b>Violeta:</b> la otra opción que resaltaba, para comparar.'},
  {lc:'#7A1F2B',n:'Beige (propuesta)',c:'#DCC7A8',t:'#1B1B1B',v:'<b>Beige arena:</b> es el que menos se ve. Al lado de cuatro colores fuertes queda apagado y se ve más adulto.'}
 ];
 const ppl=(n,seed)=>{let s=seed,r=()=>(s=s*16807%2147483647)/2147483647;let g='';for(let i=0;i<n;i++){const x=(i+.5)/n*100+(r()-.5)*8,h=58+r()*14,w=24+r()*6;g+=`<g fill="rgba(0,0,0,.28)"><ellipse cx="${x}" cy="${100-h+6}" rx="${w*.32}" ry="${w*.38}"/><rect x="${x-w/2}" y="${100-h+15}" width="${w}" height="${h}" rx="${w*.4}"/></g>`;}return `<svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${g}</svg>`;};

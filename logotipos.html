@@ -10,93 +10,93 @@
    COLOUR ciruela, rosa chicle, lima y crema, los de la marca
    TYPE   Lilita One + Outfit para el catálogo; cada logo con su propia tipografía
    LAYOUT franja ciruela con título; grilla de dos columnas, una en el teléfono */
-:root{color-scheme:light;--plum:#161616;--plum2:#000;--pink:#161616;--lime:#FFE14D;--cream:#FFFFFF;--paper:#F4F1EC;--muted:#555}
+:root{color-scheme:light;--plum:#0B4F27;--plum2:#04180B;--pink:#E0157A;--lime:#3EE06A;--cream:#FFFFFF;--paper:#F4FAF5;--muted:#476452}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--paper);color:var(--plum);font:17px/1.55 'Outfit',system-ui,sans-serif;overflow-x:clip}
 .band{padding:clamp(28px,4.5vw,64px) max(5vw,16px)}
 .in{max-width:1240px;margin:0 auto}
 header{background:radial-gradient(circle,rgba(255,255,255,.12) 2px,transparent 2.5px) 0 0/26px 26px,var(--plum);color:var(--cream)}
 h1{font:400 clamp(36px,5vw,52px)/1.05 'Lilita One',sans-serif;margin:0 0 10px;text-wrap:balance}
-header p{max-width:64ch;margin:0;color:#DDD;font-size:18px}
+header p{max-width:64ch;margin:0;color:#D9F2DF;font-size:18px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,480px),1fr));gap:28px}
 .card{margin:0}
 .art{container-type:inline-size;aspect-ratio:4/3;border-radius:24px;border:4px solid var(--plum);box-shadow:7px 7px 0 var(--plum);display:grid;place-items:center;overflow:hidden;position:relative;text-align:center}
 figcaption{padding:16px 4px 0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 14px}
-.n{grid-row:span 3;width:44px;height:44px;border-radius:50%;background:var(--pink);color:var(--cream);font:22px/44px 'Lilita One',sans-serif;text-align:center}
+.n{grid-row:span 3;width:44px;height:44px;border-radius:50%;background:#FF3EA5;color:var(--cream);font:22px/44px 'Lilita One',sans-serif;text-align:center}
 figcaption h2{margin:0;font:400 24px/1.15 'Lilita One',sans-serif}
 .f{font-weight:800;font-size:15px}
 .f span{background:#E6E1D9;border-radius:6px;padding:1px 7px;white-space:nowrap}
 figcaption p{margin:2px 0 0;font-size:15px;color:var(--muted)}
 .o{display:block}
 .pal{display:block;color:#161616;font-weight:600}
-/* 1 Cómic skate · paleta Odd Youth */
-.l1{background:#2B3FE0}
-.l1 .w{font-family:'Bangers',cursive;color:#FFFFFF;line-height:.86;transform:rotate(-6deg);-webkit-text-stroke:1.1cqw #111;paint-order:stroke;text-shadow:1.4cqw 1.4cqw 0 #111}
+/* 1 Cómic skate */
+.l1{background:#3EE06A}
+.l1 .w{font-family:'Bangers',cursive;color:#FFF6E6;line-height:.86;transform:rotate(-6deg);-webkit-text-stroke:1.1cqw #0B4F27;paint-order:stroke;text-shadow:1.4cqw 1.4cqw 0 #0B4F27}
 .l1 .a{font-size:15cqw;letter-spacing:.02em}
-.l1 .b{font-size:23cqw;color:#FFE14D}
-.l1 .rays{position:absolute;inset:0;background:repeating-conic-gradient(from 0deg at 50% 50%,rgba(255,255,255,.12) 0 7deg,transparent 7deg 18deg)}
-/* 2 Script retro · paleta Nova */
-.l2{background:#0E3D3A}
-.l2 .a{font:800 6cqw/1 'Outfit';letter-spacing:.3em;color:#FF8B3D;margin-left:.3em}
-.l2 .b{font:20cqw/1.25 'Pacifico',cursive;color:#B57BE8;-webkit-text-stroke:1.2cqw #F5EFE6;paint-order:stroke;text-shadow:1.2cqw 1.2cqw 0 #062421;transform:rotate(-7deg);margin:-1cqw 0 -3cqw}
+.l1 .b{font-size:23cqw;color:#FF3EA5}
+.l1 .rays{position:absolute;inset:0;background:repeating-conic-gradient(from 0deg at 50% 50%,rgba(255,255,255,.22) 0 7deg,transparent 7deg 18deg)}
+/* 2 Script retro */
+.l2{background:#0B4F27}
+.l2 .a{font:800 6cqw/1 'Outfit';letter-spacing:.3em;color:#3EE06A;margin-left:.3em}
+.l2 .b{font:20cqw/1.25 'Pacifico',cursive;color:#FF3EA5;-webkit-text-stroke:1.2cqw #FFF6E6;paint-order:stroke;text-shadow:1.2cqw 1.2cqw 0 #04180B;transform:rotate(-7deg);margin:-1cqw 0 -3cqw}
 .l2 svg{width:62cqw;display:block;margin:0 auto}
-.l2 .c{font:600 3.6cqw 'Outfit';letter-spacing:.5em;color:#F5EFE6;margin-top:1cqw}
-/* 3 Burbujas · paleta The Colour Collab */
-.l3{background:#FFFFFF}
+.l2 .c{font:600 3.6cqw 'Outfit';letter-spacing:.5em;color:#FFF6E6;margin-top:1cqw}
+/* 3 Burbujas */
+.l3{background:#FFF6E6}
 .l3 .w{font-family:'Bagel Fat One',cursive;line-height:.78;font-size:21cqw}
 .l3 .w span{display:inline-block;margin-right:-1.7cqw;mix-blend-mode:multiply}
 .l3 .row2{font-size:25cqw}
-/* 4 Póster · paleta BUSH */
-.l4{background:#E8160C;place-items:stretch;padding:5cqw 6cqw}
+/* 4 Póster */
+.l4{background:#0B4F27;place-items:stretch;padding:5cqw 6cqw}
 .l4 .w{font-family:'Anton',sans-serif;text-transform:uppercase;line-height:.84;text-align:left;display:flex;flex-direction:column;justify-content:center}
-.l4 .a{font-size:27cqw;color:#263256}
-.l4 .b{font-size:37cqw;color:#F3EEE6;letter-spacing:-.01em}
-.l4 .tag{position:absolute;right:5cqw;top:6cqw;background:#263256;color:#F3EEE6;font:800 3.4cqw 'Outfit';padding:1.2cqw 2.4cqw;border-radius:99px;transform:rotate(6deg);border:.6cqw solid #F3EEE6}
+.l4 .a{font-size:27cqw;color:#3EE06A}
+.l4 .b{font-size:37cqw;color:#FF3EA5;letter-spacing:-.01em}
+.l4 .tag{position:absolute;right:5cqw;top:6cqw;background:#3EE06A;color:#0B4F27;font:800 3.4cqw 'Outfit';padding:1.2cqw 2.4cqw;border-radius:99px;transform:rotate(6deg);border:.6cqw solid #FFF6E6}
 .l4 .cr{position:absolute;right:9cqw;top:34cqw;width:13cqw;transform:rotate(10deg)}
-/* 5 Stencil · paleta Converse */
-.l5{background:#FFFFFF}
-.l5 .w{font-family:'Saira Stencil One',sans-serif;color:#1F2A44;line-height:1}
+/* 5 Stencil */
+.l5{background:#FFF6E6}
+.l5 .w{font-family:'Saira Stencil One',sans-serif;color:#0B4F27;line-height:1}
 .l5 .a{font-size:17cqw;display:flex;align-items:center;justify-content:center;letter-spacing:.02em}
 .l5 .a svg{width:9.5cqw;height:13cqw;margin:0 .3cqw}
-.l5 .la{font-size:8cqw;color:#C8102E;letter-spacing:.3em;margin-left:.3em}
-.l5 .b{font-size:17cqw;color:#1F2A44}
-.l5 .c{font:600 3.6cqw 'Outfit';letter-spacing:.45em;color:#C8102E;margin-top:3cqw}
-.l5 .ring{position:absolute;inset:4cqw;border:.6cqw dashed #1F2A44;border-radius:50%/50%;opacity:.5}
-/* 6 Graffiti · paleta Teen Scream */
-.l6{background:#E81CB5}
+.l5 .la{font-size:8cqw;color:#FF3EA5;letter-spacing:.3em;margin-left:.3em}
+.l5 .b{font-size:17cqw;color:#0B4F27}
+.l5 .c{font:600 3.6cqw 'Outfit';letter-spacing:.45em;color:#FF3EA5;margin-top:3cqw}
+.l5 .ring{position:absolute;inset:4cqw;border:.6cqw dashed #0B4F27;border-radius:50%/50%;opacity:.5}
+/* 6 Graffiti */
+.l6{background:#FF3EA5}
 .l6 .w{font-family:'Sedgwick Ave Display',cursive;line-height:.9;transform:rotate(-8deg)}
-.l6 .a{font-size:12cqw;color:#FFFFFF;text-align:left;padding-left:16cqw;margin-bottom:-3cqw}
-.l6 .b{font-size:20cqw;color:#7CFF4F;-webkit-text-stroke:.8cqw #111;paint-order:stroke;text-shadow:.6cqw .6cqw 0 #111,1.2cqw 1.2cqw 0 #111,1.8cqw 1.8cqw 0 #111,2.4cqw 2.4cqw 0 #111}
+.l6 .a{font-size:12cqw;color:#FFF6E6;text-align:left;padding-left:16cqw;margin-bottom:-3cqw}
+.l6 .b{font-size:20cqw;color:#3EE06A;-webkit-text-stroke:.8cqw #0B4F27;paint-order:stroke;text-shadow:.6cqw .6cqw 0 #0B4F27,1.2cqw 1.2cqw 0 #0B4F27,1.8cqw 1.8cqw 0 #0B4F27,2.4cqw 2.4cqw 0 #0B4F27}
 .l6 .drip{display:none}
-/* 7 Varsity · paleta DAZE */
-.l7{background:#B9DFF5}
+/* 7 Varsity */
+.l7{background:#3EE06A}
 .l7 svg{width:88cqw;overflow:visible}
 .l7 text{font-family:'Graduate',serif}
-/* 8 Neón · paleta Fuego Youth */
-.l8{background:#140A05}
-.l8 .a{font:9cqw/1 'Monoton',cursive;color:#FFE7C2;text-shadow:0 0 2cqw rgba(255,231,194,.7)}
-.l8 .b{font:16cqw/1.15 'Monoton',cursive;color:#FF9A3D;text-shadow:0 0 1cqw #FF6A00,0 0 4cqw #FF6A00}
-.l8 .c{font:600 3.4cqw 'Outfit';letter-spacing:.5em;color:#FFE7C2;opacity:.85}
-/* 9 Minimal · paleta Mysyo */
-.l9{background:#F7E27E}
-.l9 .w{font-family:'Fredoka',sans-serif;font-weight:700;color:#5E1847;line-height:.92;text-align:left;position:relative}
+/* 8 Neón */
+.l8{background:#04180B}
+.l8 .a{font:9cqw/1 'Monoton',cursive;color:#3EE06A;text-shadow:0 0 2cqw rgba(62,224,106,.8)}
+.l8 .b{font:16cqw/1.15 'Monoton',cursive;color:#FF7FC2;text-shadow:0 0 1cqw #FF3EA5,0 0 4cqw #FF3EA5}
+.l8 .c{font:600 3.4cqw 'Outfit';letter-spacing:.5em;color:#FFF6E6;opacity:.85}
+/* 9 Minimal */
+.l9{background:#FFF6E6}
+.l9 .w{font-family:'Fredoka',sans-serif;font-weight:700;color:#0B4F27;line-height:.92;text-align:left;position:relative}
 .l9 .a{font-size:15cqw}
-.l9 .b{font-size:22cqw;color:#5E1847}
+.l9 .b{font-size:22cqw;color:#0B4F27}
 .l9 .cr{position:absolute;right:-7cqw;top:-2cqw;width:7cqw}
-.l9 .z{position:absolute;right:-12cqw;bottom:8cqw;font:500 6cqw 'Fredoka';color:#F0A7B8;-webkit-text-stroke:.3cqw #5E1847;paint-order:stroke}
-.l9 .c{display:block;font:500 3.6cqw 'Fredoka';letter-spacing:.4em;color:#7A3A63;margin-top:2cqw}
-/* 10 Pixel · paleta Bruna Carneiro */
-.l10{background:#A7B520}
-.l10 .win{width:80cqw;background:#3A1236;border:1.2cqw solid #1E0A1C;box-shadow:2cqw 2cqw 0 #1E0A1C;padding:4cqw 3cqw;font-family:'Press Start 2P',monospace;color:#F7F1E1}
-.l10 .a{font-size:5cqw;line-height:1.6;color:#C5D32E}
-.l10 .b{font-size:8.2cqw;line-height:1.4;color:#E0288A;text-shadow:.8cqw .8cqw 0 #1E0A1C}
+.l9 .z{position:absolute;right:-12cqw;bottom:8cqw;font:500 6cqw 'Fredoka';color:#3EE06A;-webkit-text-stroke:.3cqw #0B4F27;paint-order:stroke}
+.l9 .c{display:block;font:500 3.6cqw 'Fredoka';letter-spacing:.4em;color:#3F6B4F;margin-top:2cqw}
+/* 10 Pixel */
+.l10{background:#3EE06A}
+.l10 .win{width:80cqw;background:#0B4F27;border:1.2cqw solid #04180B;box-shadow:2cqw 2cqw 0 #04180B;padding:4cqw 3cqw;font-family:'Press Start 2P',monospace;color:#FFF6E6}
+.l10 .a{font-size:5cqw;line-height:1.6;color:#3EE06A}
+.l10 .b{font-size:8.2cqw;line-height:1.4;color:#FF3EA5;text-shadow:.8cqw .8cqw 0 #04180B}
 .l10 .c{font-size:2.6cqw;margin-top:3cqw;animation:blink 1.1s steps(1) infinite}
 .l10 .hp{display:flex;gap:1.2cqw;justify-content:center;margin-top:3cqw}
 .l10 .hp i{width:4cqw;height:4cqw;background:var(--c)}
 @keyframes blink{50%{opacity:0}}
 @media(prefers-reduced-motion:reduce){.l10 .c{animation:none}}
 .pr{grid-column:2;margin-top:8px}
-.pr summary{cursor:pointer;font-weight:800;font-size:15px;color:#C8102E;min-height:32px}
+.pr summary{cursor:pointer;font-weight:800;font-size:15px;color:#B0105F;min-height:32px}
 .pr summary:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
 .pt{background:#fff;border:2px solid #DDD6CC;border-radius:12px;padding:10px 12px;font-size:14px;color:var(--plum);margin:6px 0 8px}
 .cp{font:800 14px 'Outfit';background:var(--plum);color:var(--cream);border:0;border-radius:99px;padding:10px 16px;min-height:44px;cursor:pointer}
@@ -108,65 +108,65 @@ footer{background:var(--plum);color:#DDD;font-size:15px}
 <body>
 <header class="band"><div class="in">
  <h1>10 logotipos para La Santa Siesta</h1>
- <p>Diez estilos distintos, cada uno con otra tipografía y otra paleta de colores, sacada de las referencias que juntaron. Las tipografías son gratis en Google Fonts. Miren cuál los representa más y lo desarrollamos completo.</p>
+ <p>Diez estilos distintos, cada uno con otra tipografía, todos con la paleta verde elegida: verde eléctrico, verde bosque, rosa chicle y crema. Las tipografías son gratis en Google Fonts. Miren cuál los representa más y lo desarrollamos completo.</p>
 </div></header>
 
 <div class="band tip" style="padding-block:16px"><div class="in"><b>Cómo usar los prompts:</b> abrí "Prompt para IA" debajo de cada logo, copialo y pegalo en ChatGPT, Ideogram o Canva IA. Están en inglés porque así las IAs respetan mejor el estilo; el texto "La Santa Siesta" queda igual. Si una letra sale mal, pedile "corregí la ortografía, exactamente: La Santa Siesta".</div></div>
 <main class="band"><div class="in grid">
 
 <figure class="card"><div class="art l1"><div class="rays"></div><div class="w"><span class="o a">La Santa</span><span class="o b">¡Siesta!</span></div></div>
-<figcaption><span class="n">1</span><h2>Cómic skate</h2><div class="f"><span>Bangers</span></div><p>Inspirado en los stickers de Vans y las historietas. Ruidoso, ideal para la intro y las cortinas. <b class="pal">Paleta Odd Youth: azul eléctrico, amarillo y negro.</b></p><details class="pr"><summary>Prompt para IA</summary><p class="pt">Sticker logo for a youth podcast called &quot;La Santa Siesta&quot;. Comic book lettering, bold condensed italic hand-drawn letters like skateboard brand stickers: &quot;La Santa&quot; on top in white, &quot;¡Siesta!&quot; below, bigger, in sunny yellow #FFE14D, thick black outline and hard black drop shadow, slightly rotated. Electric blue #2B3FE0 background with subtle comic sunburst rays. Flat vector, no gradients, die-cut white sticker border. Exact spelling, no extra text.</p><button class="cp" type="button">Copiar prompt</button></details></figcaption></figure>
+<figcaption><span class="n">1</span><h2>Cómic skate</h2><div class="f"><span>Bangers</span></div><p>Inspirado en los stickers de Vans y las historietas. Ruidoso, ideal para la intro y las cortinas.</p><details class="pr"><summary>Prompt para IA</summary><p class="pt">Sticker logo for a youth podcast called &quot;La Santa Siesta&quot;. Comic book lettering, bold condensed italic hand-drawn letters like skateboard brand stickers: &quot;La Santa&quot; on top in cream, &quot;¡Siesta!&quot; below, bigger, in bubblegum pink, thick forest green outline and hard forest green drop shadow, slightly rotated. Electric green background with white comic sunburst rays. Flat vector, die-cut sticker border. Colors: electric green #3EE06A, forest green #0B4F27, bubblegum pink #FF3EA5, cream #FFF6E6. Exact spelling, no extra text.</p><button class="cp" type="button">Copiar prompt</button></details></figcaption></figure>
 
 <figure class="card"><div class="art l2"><div><span class="o a">LA SANTA</span><span class="o b">Siesta</span>
-<svg viewBox="0 0 300 30" aria-hidden="true"><path d="M8 20 Q150 2 292 14" fill="none" stroke="#FF8B3D" stroke-width="7" stroke-linecap="round"/></svg>
+<svg viewBox="0 0 300 30" aria-hidden="true"><path d="M8 20 Q150 2 292 14" fill="none" stroke="#3EE06A" stroke-width="7" stroke-linecap="round"/></svg>
 <span class="o c">PODCAST</span></div></div>
-<figcaption><span class="n">2</span><h2>Script retro</h2><div class="f"><span>Pacifico</span> + <span>Outfit</span></div><p>Como Revive Youth: cursiva con actitud. Queda muy bien bordado en gorras. <b class="pal">Paleta Nova: verde profundo, violeta y naranja.</b></p><details class="pr"><summary>Prompt para IA</summary><p class="pt">Retro script logo for a podcast called &quot;La Santa Siesta&quot;. &quot;Siesta&quot; in a fat brush script (Pacifico-like) in violet #B57BE8 with an off-white #F5EFE6 outline and a dark offset shadow, tilted upward; &quot;LA SANTA&quot; above in small, widely spaced bold sans in orange #FF8B3D; an orange swoosh underline; the word &quot;PODCAST&quot; small below in off-white. Deep green #0E3D3A background. Embroidered-patch feel, 70s sportswear vibe. Flat vector. Exact spelling.</p><button class="cp" type="button">Copiar prompt</button></details></figcaption></figure>
+<figcaption><span class="n">2</span><h2>Script retro</h2><div class="f"><span>Pacifico</span> + <span>Outfit</span></div><p>Como Revive Youth: cursiva con actitud. Queda muy bien bordado en gorras.</p><details class="pr"><summary>Prompt para IA</summary><p class="pt">Retro script logo for a podcast called &quot;La Santa Siesta&quot;. &quot;Siesta&quot; in a fat brush script (Pacifico-like) in bubblegum pink with a cream outline and dark offset shadow, tilted upward; &quot;LA SANTA&quot; above in small, widely spaced bold sans in electric green; an electric green swoosh underline; &quot;PODCAST&quot; small below in cream. Forest green background. Embroidered-patch, 70s sportswear vibe. Flat vector. Colors: electric green #3EE06A, forest green #0B4F27, bubblegum pink #FF3EA5, cream #FFF6E6. Exact spelling.</p><button class="cp" type="button">Copiar prompt</button></details></figcaption></figure>
 
 <figure class="card"><div class="art l3"><div class="w" id="burbuja"></div></div>
-<figcaption><span class="n">3</span><h2>Burbujas superpuestas</h2><div class="f"><span>Bagel Fat One</span></div><p>De The Colour Collab: letras gordas que se pisan y mezclan colores. Divertido y muy de Instagram. <b class="pal">Paleta Colour Collab: rojo, rosa y naranja sobre blanco.</b></p><details class="pr"><summary>Prompt para IA</summary><p class="pt">Playful typographic logo &quot;la santa siesta&quot; in lowercase, extra-fat rounded bubbly letters (Bagel Fat One style) that overlap each other with a multiply blend, each letter alternating between tomato red #FF3A1F, bubblegum pink #FF5FB0, orange #FF8A00 and light pink #FFA3D6, letters slightly rotated and bouncing. Two lines: &quot;la santa&quot; / &quot;siesta&quot;. Pure white background, flat vector, Instagram-friendly. Exact spelling.</p><button class="cp" type="button">Copiar prompt</button></details></figcaption></figure>
+<figcaption><span class="n">3</span><h2>Burbujas superpuestas</h2><div class="f"><span>Bagel Fat One</span></div><p>De The Colour Collab: letras gordas que se pisan y mezclan colores. Divertido y muy de Instagram.</p><details class="pr"><summary>Prompt para IA</summary><p class="pt">Playful typographic logo &quot;la santa siesta&quot; in lowercase, extra-fat rounded bubbly letters (Bagel Fat One style) that overlap with a multiply blend, letters alternating electric green, bubblegum pink, forest green and mint, slightly rotated and bouncing. Two lines: &quot;la santa&quot; / &quot;siesta&quot;. Cream background, flat vector, Instagram-friendly. Colors: electric green #3EE06A, forest green #0B4F27, bubblegum pink #FF3EA5, cream #FFF6E6. Exact spelling.</p><button class="cp" type="button">Copiar prompt</button></details></figcaption></figure>
 
 <figure class="card"><div class="art l4"><div class="w"><span class="a">La Santa</span><span class="b">Siesta</span></div><span class="tag">EN VIVO</span>
-<svg class="cr" viewBox="-24 -36 48 72" aria-hidden="true"><path d="M-8 -34h16v16h15v15h-15v37h-16v-37h-15v-15h15z" fill="#F3EEE6" stroke="#263256" stroke-width="5" stroke-linejoin="round"/></svg></div>
-<figcaption><span class="n">4</span><h2>Bloque de póster</h2><div class="f"><span>Anton</span></div><p>Condensada y enorme, como un afiche de recital. Se lee de lejos, ideal para miniaturas. <b class="pal">Paleta BUSH: rojo, azul marino y crema.</b></p><details class="pr"><summary>Prompt para IA</summary><p class="pt">Bold poster-style wordmark &quot;LA SANTA SIESTA&quot;. Very tall condensed uppercase sans serif (Anton style), stacked tight and left aligned: &quot;LA SANTA&quot; in navy #263256, &quot;SIESTA&quot; bigger in off-white #F3EEE6. A small off-white Christian cross with navy outline on the right and a tilted navy pill badge reading &quot;EN VIVO&quot;. Bright red #E8160C background, concert poster look, flat vector. Exact spelling.</p><button class="cp" type="button">Copiar prompt</button></details></figcaption></figure>
+<svg class="cr" viewBox="-24 -36 48 72" aria-hidden="true"><path d="M-8 -34h16v16h15v15h-15v37h-16v-37h-15v-15h15z" fill="#FFF6E6" stroke="#3EE06A" stroke-width="5" stroke-linejoin="round"/></svg></div>
+<figcaption><span class="n">4</span><h2>Bloque de póster</h2><div class="f"><span>Anton</span></div><p>Condensada y enorme, como un afiche de recital. Se lee de lejos, ideal para miniaturas.</p><details class="pr"><summary>Prompt para IA</summary><p class="pt">Bold poster-style wordmark &quot;LA SANTA SIESTA&quot;. Very tall condensed uppercase sans (Anton style), stacked tight and left aligned: &quot;LA SANTA&quot; in electric green, &quot;SIESTA&quot; bigger in bubblegum pink. A small cream Christian cross with green outline on the right, and a tilted electric green pill badge reading &quot;EN VIVO&quot;. Forest green background, concert poster look, flat vector. Colors: electric green #3EE06A, forest green #0B4F27, bubblegum pink #FF3EA5, cream #FFF6E6. Exact spelling.</p><button class="cp" type="button">Copiar prompt</button></details></figcaption></figure>
 
-<figure class="card"><div class="art l5"><div class="ring"></div><div class="w"><span class="o la">LA</span><span class="a">SAN<svg viewBox="-24 -36 48 72" aria-hidden="true"><path d="M-8 -34h16v16h15v15h-15v37h-16v-37h-15v-15h15z" fill="#C8102E"/></svg>A</span><span class="o b">SIESTA</span><span class="o c">PODCAST · 2026</span></div></div>
-<figcaption><span class="n">5</span><h2>Stencil con cruz</h2><div class="f"><span>Saira Stencil One</span></div><p>Como el CONVERSE con la estrella en la O: acá la cruz es la T de Santa. Ideal para remeras y sellos. <b class="pal">Paleta Converse: azul marino y rojo sobre blanco.</b></p><details class="pr"><summary>Prompt para IA</summary><p class="pt">Stencil logo &quot;LA SANTA SIESTA&quot; in the spirit of classic sneaker branding. Uppercase military stencil font (Saira Stencil style). In &quot;SANTA&quot; the letter T is replaced by a red #C8102E Christian cross. &quot;LA&quot; small on top in red, &quot;SANTA&quot; and &quot;SIESTA&quot; in navy #1F2A44, small spaced red text &quot;PODCAST · 2026&quot; below, inside a thin dashed navy oval frame. White background. Flat vector, works as a t-shirt print. Exact spelling.</p><button class="cp" type="button">Copiar prompt</button></details></figcaption></figure>
+<figure class="card"><div class="art l5"><div class="ring"></div><div class="w"><span class="o la">LA</span><span class="a">SAN<svg viewBox="-24 -36 48 72" aria-hidden="true"><path d="M-8 -34h16v16h15v15h-15v37h-16v-37h-15v-15h15z" fill="#FF3EA5"/></svg>A</span><span class="o b">SIESTA</span><span class="o c">PODCAST · 2026</span></div></div>
+<figcaption><span class="n">5</span><h2>Stencil con cruz</h2><div class="f"><span>Saira Stencil One</span></div><p>Como el CONVERSE con la estrella en la O: acá la cruz es la T de Santa. Ideal para remeras y sellos.</p><details class="pr"><summary>Prompt para IA</summary><p class="pt">Stencil logo &quot;LA SANTA SIESTA&quot; in the spirit of classic sneaker branding. Uppercase stencil font (Saira Stencil style). In &quot;SANTA&quot; the letter T is a bubblegum pink Christian cross. &quot;LA&quot; small on top in pink, &quot;SANTA&quot; and &quot;SIESTA&quot; in forest green, small spaced pink text &quot;PODCAST · 2026&quot; below, inside a thin dashed green oval frame. Cream background. Flat vector, t-shirt print. Colors: electric green #3EE06A, forest green #0B4F27, bubblegum pink #FF3EA5, cream #FFF6E6. Exact spelling.</p><button class="cp" type="button">Copiar prompt</button></details></figcaption></figure>
 
 <figure class="card"><div class="art l6"><div class="drip"></div><div class="w"><span class="o a">la</span><span class="o b">Santa Siesta</span></div></div>
-<figcaption><span class="n">6</span><h2>Graffiti</h2><div class="f"><span>Sedgwick Ave Display</span></div><p>Letras de aerosol con sombra 3D. Muy callejero; mejor para merch y clips que para el logo principal. <b class="pal">Paleta Teen Scream: magenta, verde ácido y negro.</b></p><details class="pr"><summary>Prompt para IA</summary><p class="pt">Graffiti wordmark &quot;Santa Siesta&quot; with a small white &quot;la&quot; tag on top. Spray-paint lettering, readable wildstyle-lite (Sedgwick Ave Display style), acid green #7CFF4F letters with black outline and a stepped black 3D extrusion, slight upward tilt. Magenta #E81CB5 background. Street-art sticker, flat vector. Exact spelling.</p><button class="cp" type="button">Copiar prompt</button></details></figcaption></figure>
+<figcaption><span class="n">6</span><h2>Graffiti</h2><div class="f"><span>Sedgwick Ave Display</span></div><p>Letras de aerosol con sombra 3D. Muy callejero; mejor para merch y clips que para el logo principal.</p><details class="pr"><summary>Prompt para IA</summary><p class="pt">Graffiti wordmark &quot;Santa Siesta&quot; with a small cream &quot;la&quot; tag on top. Readable spray-paint lettering (Sedgwick Ave Display style), electric green letters with forest green outline and a stepped forest green 3D extrusion, slight upward tilt. Bubblegum pink background. Street-art sticker, flat vector. Colors: electric green #3EE06A, forest green #0B4F27, bubblegum pink #FF3EA5, cream #FFF6E6. Exact spelling.</p><button class="cp" type="button">Copiar prompt</button></details></figcaption></figure>
 
 <figure class="card"><div class="art l7"><svg viewBox="0 0 400 260" aria-label="La Santa Siesta, estilo varsity">
 <defs><path id="arco" d="M50 150 Q200 40 350 150"/></defs>
 <g font-size="58" text-anchor="middle" stroke-linejoin="round">
-<text stroke="#8FAADC" stroke-width="20" fill="#8FAADC"><textPath href="#arco" startOffset="50%">LA SANTA</textPath></text>
-<text stroke="#FFFFFF" stroke-width="10" fill="#5A0F24" paint-order="stroke"><textPath href="#arco" startOffset="50%">LA SANTA</textPath></text>
+<text stroke="#FF3EA5" stroke-width="20" fill="#FF3EA5"><textPath href="#arco" startOffset="50%">LA SANTA</textPath></text>
+<text stroke="#FFF6E6" stroke-width="10" fill="#0B4F27" paint-order="stroke"><textPath href="#arco" startOffset="50%">LA SANTA</textPath></text>
 </g>
 <g font-size="76" text-anchor="middle" stroke-linejoin="round">
-<text x="200" y="222" stroke="#8FAADC" stroke-width="22" fill="#8FAADC">SIESTA</text>
-<text x="200" y="222" stroke="#FFFFFF" stroke-width="11" fill="#5A0F24" paint-order="stroke">SIESTA</text>
+<text x="200" y="222" stroke="#FF3EA5" stroke-width="22" fill="#FF3EA5">SIESTA</text>
+<text x="200" y="222" stroke="#FFF6E6" stroke-width="11" fill="#0B4F27" paint-order="stroke">SIESTA</text>
 </g>
-<circle cx="200" cy="140" r="20" fill="#5A0F24"/><text x="200" y="148" font-size="22" text-anchor="middle" fill="#8FAADC">26</text>
+<circle cx="200" cy="140" r="20" fill="#0B4F27"/><text x="200" y="148" font-size="22" text-anchor="middle" fill="#FF3EA5">26</text>
 </svg></div>
-<figcaption><span class="n">7</span><h2>Varsity universitario</h2><div class="f"><span>Graduate</span></div><p>Letras de campera de egresados, en arco con doble contorno. Perfecto para buzos y camperas del grupo. <b class="pal">Paleta DAZE: celeste, bordó y azul lavanda.</b></p><details class="pr"><summary>Prompt para IA</summary><p class="pt">Varsity collegiate logo &quot;LA SANTA SIESTA&quot;. &quot;LA SANTA&quot; arched on top, &quot;SIESTA&quot; straight below, slab varsity letters (Graduate style) in burgundy #5A0F24 with a white outline and a second thick periwinkle #8FAADC outline, like felt letters on a letterman jacket. A small burgundy circle with the number &quot;26&quot; in white between the lines. Sky blue #B9DFF5 background. Flat vector. Exact spelling.</p><button class="cp" type="button">Copiar prompt</button></details></figcaption></figure>
+<figcaption><span class="n">7</span><h2>Varsity universitario</h2><div class="f"><span>Graduate</span></div><p>Letras de campera de egresados, en arco con doble contorno. Perfecto para buzos y camperas del grupo.</p><details class="pr"><summary>Prompt para IA</summary><p class="pt">Varsity collegiate logo &quot;LA SANTA SIESTA&quot;. &quot;LA SANTA&quot; arched on top, &quot;SIESTA&quot; straight below, slab varsity letters (Graduate style) in forest green with a cream outline and a second thick bubblegum pink outline, like felt letters on a letterman jacket. A small forest green circle with &quot;26&quot; in cream between the lines. Electric green background. Flat vector. Colors: electric green #3EE06A, forest green #0B4F27, bubblegum pink #FF3EA5, cream #FFF6E6. Exact spelling.</p><button class="cp" type="button">Copiar prompt</button></details></figcaption></figure>
 
 <figure class="card"><div class="art l8"><div><span class="o a">la santa</span><span class="o b">siesta</span><span class="o c">EN VIVO</span></div></div>
-<figcaption><span class="n">8</span><h2>Cartel de neón</h2><div class="f"><span>Monoton</span> + <span>Outfit</span></div><p>Líneas paralelas que brillan, como un cartel de bar de los 80. Va genial en la pantalla de espera. <b class="pal">Paleta Fuego Youth: naranja fuego y blanco cálido.</b></p><details class="pr"><summary>Prompt para IA</summary><p class="pt">Neon sign logo &quot;la santa siesta&quot;. Multi-line inline retro typeface (Monoton style): &quot;la santa&quot; glowing in warm white #FFE7C2, &quot;siesta&quot; bigger glowing in fire orange #FF9A3D with a soft orange glow, small &quot;EN VIVO&quot; in warm white below. Near-black #140A05 background, 80s sign mood. Clean and readable. Exact spelling.</p><button class="cp" type="button">Copiar prompt</button></details></figcaption></figure>
+<figcaption><span class="n">8</span><h2>Cartel de neón</h2><div class="f"><span>Monoton</span> + <span>Outfit</span></div><p>Líneas paralelas que brillan, como un cartel de bar de los 80. Va genial en la pantalla de espera.</p><details class="pr"><summary>Prompt para IA</summary><p class="pt">Neon sign logo &quot;la santa siesta&quot;. Multi-line inline retro typeface (Monoton style): &quot;la santa&quot; glowing electric green, &quot;siesta&quot; bigger glowing bubblegum pink with a soft glow, small &quot;EN VIVO&quot; in cream below. Very dark green #04180B background, 80s sign mood. Clean and readable. Colors: electric green #3EE06A, forest green #0B4F27, bubblegum pink #FF3EA5, cream #FFF6E6. Exact spelling.</p><button class="cp" type="button">Copiar prompt</button></details></figcaption></figure>
 
 <figure class="card"><div class="art l9"><div class="w"><span class="o a">la santa</span><span class="o b">siesta</span>
-<svg class="cr" viewBox="-24 -36 48 72" aria-hidden="true"><path d="M-8 -34h16v16h15v15h-15v37h-16v-37h-15v-15h15z" fill="#D6336C"/></svg><span class="z">zzz</span>
+<svg class="cr" viewBox="-24 -36 48 72" aria-hidden="true"><path d="M-8 -34h16v16h15v15h-15v37h-16v-37h-15v-15h15z" fill="#FF3EA5"/></svg><span class="z">zzz</span>
 <span class="c">PODCAST</span></div></div>
-<figcaption><span class="n">9</span><h2>Minimal redondeado</h2><div class="f"><span>Fredoka</span></div><p>Limpio y amable, como Mysyo o Nova. El más fácil de usar en tamaños chicos y en el avatar. <b class="pal">Paleta Mysyo: amarillo manteca, vino y rosa.</b></p><details class="pr"><summary>Prompt para IA</summary><p class="pt">Minimal friendly logo &quot;la santa siesta&quot; in lowercase rounded geometric sans (Fredoka style), all in wine color #5E1847, &quot;siesta&quot; bigger than &quot;la santa&quot;. A small raspberry #D6336C Christian cross as an accent at the top right, tiny soft pink #F0A7B8 &quot;zzz&quot; with wine outline next to &quot;siesta&quot;, the word &quot;PODCAST&quot; small and spaced below. Butter yellow #F7E27E background, lots of white space, works at avatar size. Flat vector. Exact spelling.</p><button class="cp" type="button">Copiar prompt</button></details></figcaption></figure>
+<figcaption><span class="n">9</span><h2>Minimal redondeado</h2><div class="f"><span>Fredoka</span></div><p>Limpio y amable, como Mysyo o Nova. El más fácil de usar en tamaños chicos y en el avatar.</p><details class="pr"><summary>Prompt para IA</summary><p class="pt">Minimal friendly logo &quot;la santa siesta&quot; in lowercase rounded geometric sans (Fredoka style), all in forest green, &quot;siesta&quot; bigger. A small bubblegum pink Christian cross as an accent at the top right, tiny electric green &quot;zzz&quot; with green outline next to &quot;siesta&quot;, &quot;PODCAST&quot; small and spaced below. Cream background, lots of space, works at avatar size. Flat vector. Colors: electric green #3EE06A, forest green #0B4F27, bubblegum pink #FF3EA5, cream #FFF6E6. Exact spelling.</p><button class="cp" type="button">Copiar prompt</button></details></figcaption></figure>
 
 <figure class="card"><div class="art l10"><div class="win"><div class="a">LA SANTA</div><div class="b">SIESTA</div><div class="hp" id="hp"></div><div class="c">PRESS START</div></div></div>
-<figcaption><span class="n">10</span><h2>Pixel gamer</h2><div class="f"><span>Press Start 2P</span></div><p>Pantalla de videojuego retro: seis cuadraditos, uno por integrante, con sus colores. Ideal para segmentos de juegos. <b class="pal">Paleta Bruna Carneiro: violeta, magenta y verde oliva.</b></p><details class="pr"><summary>Prompt para IA</summary><p class="pt">Retro video game title screen logo &quot;LA SANTA SIESTA&quot;. 8-bit pixel font (Press Start 2P style): &quot;LA SANTA&quot; in chartreuse #C5D32E, &quot;SIESTA&quot; bigger in magenta #E0288A with a hard pixel shadow, inside a deep purple #3A1236 game window with a thick dark border, six small colored squares representing six players, and blinking &quot;PRESS START&quot; in cream. Olive green #A7B520 background, pixel art, crisp edges. Exact spelling.</p><button class="cp" type="button">Copiar prompt</button></details></figcaption></figure>
+<figcaption><span class="n">10</span><h2>Pixel gamer</h2><div class="f"><span>Press Start 2P</span></div><p>Pantalla de videojuego retro: seis cuadraditos, uno por integrante, con sus colores. Ideal para segmentos de juegos.</p><details class="pr"><summary>Prompt para IA</summary><p class="pt">Retro video game title screen logo &quot;LA SANTA SIESTA&quot;. 8-bit pixel font (Press Start 2P style): &quot;LA SANTA&quot; in electric green, &quot;SIESTA&quot; bigger in bubblegum pink with a hard pixel shadow, inside a forest green game window with a thick dark border, six small colored squares for six players, blinking &quot;PRESS START&quot; in cream. Electric green background, pixel art. Colors: electric green #3EE06A, forest green #0B4F27, bubblegum pink #FF3EA5, cream #FFF6E6. Exact spelling.</p><button class="cp" type="button">Copiar prompt</button></details></figcaption></figure>
 
 </div></main>
 <footer class="band"><div class="in">Todas las tipografías son de Google Fonts, de uso libre, así que se pueden descargar e instalar para Canva, CapCut y OBS.</div></footer>
 <script>{
-const cols=['#FF3A1F','#FF5FB0','#FF8A00','#FFA3D6','#FF3A1F','#FF8A00','#FF5FB0'];
+const cols=['#3EE06A','#FF3EA5','#0B4F27','#8EF0A9','#FF3EA5','#3EE06A','#0B4F27'];
 const row=(t,k)=>[...t].map((ch,i)=>ch===' '?'<span style="width:4cqw"></span>':`<span style="color:${cols[(i+k)%cols.length]};transform:rotate(${(i%2?4:-4)}deg)">${ch}</span>`).join('');
 document.getElementById('burbuja').innerHTML=`<div>${row('la santa',0)}</div><div class="row2">${row('siesta',1)}</div>`;
-const team=['#FF2D8A','#B5D334','#4A7BE0','#FF8A2A','#A98BFF','#FFD23F'];
+const team=['#FF3EA5','#3EE06A','#4A7BE0','#FF8A2A','#A98BFF','#FFD23F'];
 document.addEventListener('click',async e=>{const b=e.target.closest('.cp');if(!b)return;const t=b.previousElementSibling.textContent;
 try{await navigator.clipboard.writeText(t);b.textContent='¡Copiado!';}catch(_){const r=document.createRange();r.selectNodeContents(b.previousElementSibling);const sel=getSelection();sel.removeAllRanges();sel.addRange(r);b.textContent='Seleccionado: copialo con Ctrl+C';}
 setTimeout(()=>b.textContent='Copiar prompt',2200);});
