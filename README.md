@@ -2,7 +2,8 @@
 
 Podcast en vivo de seis adolescentes para el canal de Podcafé.
 
-- `index.html`: manual de marca (logo, colores, tipografías, edición) con los gráficos del vivo funcionando.
+- `index.html`: entrada del sitio; lleva directo a la app del equipo (`equipo/`).
+- `manual-marca.html`: manual de marca anterior (ya no aparece en la página).
 - `obs/`: gráficos para OBS (Fuente de navegador, 1920×1080): `empezamos`, `intro`, `zocalo`, `segmento`, `pausa`, `cierre`.
   Nombres, colores y próximo vivo se editan en `obs/marca.js`.
 - `guion/plantilla-guion.md`: guion modelo con roles y en qué momento sale cada gráfico.
