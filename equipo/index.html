@@ -21,6 +21,23 @@
  </div>
 </header>
 <div class="aviso" id="aviso" hidden></div>
+<section class="login" id="login" hidden>
+ <form class="login-caja" id="fLogin">
+  <div class="marca grande"><span class="m1">La Santa</span> <span class="m2">Siesta</span></div>
+  <p class="muted">Entrá con el mail y la contraseña que te pasó Elías.</p>
+  <div class="campo"><label for="lgMail">Mail</label><input id="lgMail" type="email" autocomplete="email" required></div>
+  <div class="campo"><label for="lgPass">Contraseña</label><input id="lgPass" type="password" autocomplete="current-password" required minlength="6"></div>
+  <p class="error" id="lgErr" role="alert" hidden></p>
+  <button class="btn" id="lgOk" style="width:100%">Entrar</button>
+  <button class="btn ghost chico" type="button" id="lgOlvide" style="width:100%;margin-top:10px">Me olvidé la contraseña</button>
+ </form>
+ <form class="login-caja" id="fNueva" hidden>
+  <h2>Elegí tu contraseña nueva</h2>
+  <div class="campo"><label for="lgNueva">Contraseña nueva (mínimo 8 letras o números)</label><input id="lgNueva" type="password" autocomplete="new-password" required minlength="8"></div>
+  <p class="error" id="lgErr2" role="alert" hidden></p>
+  <button class="btn" style="width:100%">Guardar y entrar</button>
+ </form>
+</section>
 <main id="vista" tabindex="-1"><p class="cargando">Cargando…</p></main>
 
 <!-- Diálogos -->
@@ -30,5 +47,6 @@
 
 <div class="editor" id="editor" hidden></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="config.js"></script>
 <script src="app.js"></script>
 </body></html>

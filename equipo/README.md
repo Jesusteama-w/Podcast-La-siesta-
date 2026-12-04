@@ -11,24 +11,40 @@ Una web para los 6 integrantes, con estas secciones:
 
 | Archivo | Qué tiene |
 |---|---|
-| `index.html` | Esqueleto: barra de arriba, pestañas y diálogos vacíos. |
+| `index.html` | Esqueleto: pantalla de entrada, barra de arriba, pestañas y diálogos vacíos. |
 | `estilo.css` | Toda la parte visual: colores de la marca (verde #0B4F27, verde eléctrico #3EE06A, rosa #FF3EA5), tipografías Lilita One + Outfit y versión para teléfono. |
-| `app.js` | Toda la lógica: guardado, secciones, editor de guiones y pizarrón. |
+| `app.js` | Toda la lógica: login, guardado, secciones, editor de guiones y pizarrón. |
+| `config.js` | La dirección y la clave pública del proyecto de Supabase. |
+| `supabase.sql` | Crea las tablas y las reglas de seguridad en Supabase. Se corre una sola vez. |
+| `vendor/supabase.js` | Librería oficial de Supabase (v2.120.0, licencia MIT), copiada acá para no depender de otra página. |
+
+## Puesta en marcha (una sola vez, la hace Elías)
+
+1. **Crear el proyecto.** Entrá a supabase.com con tu cuenta de GitHub o Google, tocá *New project*, ponele de nombre `la-santa-siesta`, elegí una contraseña de base y la región *South America (São Paulo)*. Es gratis.
+2. **Crear las tablas.** En el menú de la izquierda, *SQL Editor* → *New query*. Pegá todo `supabase.sql` y tocá *Run*.
+3. **Cerrar el registro libre.** En *Authentication* → *Sign In / Providers*, apagá **Allow new users to sign up**. Así nadie de afuera puede crearse una cuenta.
+4. **Crear las 6 cuentas.** En *Authentication* → *Users* → *Add user* → *Create new user*. Cargá el mail y una contraseña de cada integrante y tildá **Auto Confirm User**.
+5. **Anotar quién es quién.** Volvé al *SQL Editor* y corré la parte 6 de `supabase.sql` con los mails reales (sacale los `--` del principio). Solo esos mails pueden entrar.
+6. **Conectar la app.** En *Project Settings* → *API* copiá la **Project URL** y la **anon public key**, y pegalas en `config.js`. Esa clave es pública a propósito: lo que protege los datos son las reglas de `supabase.sql`. **Nunca** pongas la `service_role key`.
+7. **Para "me olvidé la contraseña"**: en *Authentication* → *URL Configuration*, poné en *Site URL* la dirección donde quedó publicada la app.
+
+Para sumar a alguien más: creale la cuenta (paso 4) y agregá su mail (paso 5). Para sacar a alguien: borrá su fila de `miembros`.
 
 ## Cómo se guardan los datos
 
-La app se publica como artefacto de Claude. Usa la base compartida del artefacto con `claude.use("db")`, que se sincroniza en vivo entre todos. Si no hay base, por ejemplo al abrir el archivo en la compu, guarda solo en ese navegador en "modo prueba".
+Todo va a una sola tabla, `docs`. Cada fila tiene `col` (la sección), `id` y `data` (el contenido en JSON). Supabase avisa en vivo cada cambio a todos los que tienen la app abierta. Si `config.js` está vacío, la app funciona en "modo prueba" y guarda solo en ese navegador.
 
-| Ruta | Contenido |
+| `col` | `data` |
 |---|---|
-| `eventos/{id}` | tipo (`programa` / `reunion` / `grabacion` / `otro`), titulo, fecha `AAAA-MM-DD`, hora, fin, lugar, meet, objetivo, cronograma `[{h,q,quien}]`, responsables `[]` |
-| `tareas/{id}` | t (texto), done, quien, fecha, eventoId |
-| `guiones/{id}` | titulo, html (limpiado con `clean()`), color, fijado, eventoId, editado, por |
-| `pizarras/{id}` | titulo, creado. Debajo van `notas/{id}` `{x,y,t,c}` y `trazos/{id}` `{c,w,p,t}` |
-| `ajustes/general` | meet (link fijo del grupo) |
-| `data/users/<id>/perfil` | integrante elegido en "¿Quién sos?" (privado de cada persona) |
+| `eventos` | tipo (`programa` / `reunion` / `grabacion` / `otro`), titulo, fecha `AAAA-MM-DD`, hora, fin, lugar, meet, objetivo, cronograma `[{h,q,quien}]`, responsables `[]` |
+| `tareas` | t (texto), done, quien, fecha, eventoId |
+| `guiones` | titulo, html (limpiado con `clean()`), color, fijado, eventoId, editado, por |
+| `pizarras` | titulo, creado |
+| `pizarras/{id}/notas` | x, y, t, c |
+| `pizarras/{id}/trazos` | c, w, p (el dibujo), t |
+| `ajustes` (id `general`) | meet (link fijo del grupo) |
 
-**Login:** cada persona entra con su cuenta de Claude. Para que pueda escribir, el dueño la comparte desde el menú Compartir como **Colaborador**. Con permiso solo para mirar, la app avisa y no deja cambiar nada.
+La tabla `miembros` (email → integrante) dice quién puede entrar y cuál de los 6 es cada uno.
 
 ## Reglas que el código respeta (no romper)
 
@@ -41,14 +57,14 @@ La app se publica como artefacto de Claude. Usa la base compartida del artefacto
 
 ## Prompt para revisar con ChatGPT
 
-Copien esto en ChatGPT y peguen debajo los tres archivos. Están en GitHub, en la carpeta `equipo/`.
+Copien esto en ChatGPT y peguen debajo index.html, estilo.css, app.js y supabase.sql. Están en GitHub, en la carpeta `equipo/`.
 
 ```
 Sos revisor de código y diseñador de interfaces. Te paso una web app hecha por otra IA (Claude) para un podcast cristiano juvenil de 6 adolescentes, "La Santa Siesta". La app tiene calendario, tareas, guiones con editor de texto enriquecido estilo Google Keep y un pizarrón colaborativo, y se usa siempre junto a Google Meet.
 
 Restricciones técnicas (no las cambies):
-- HTML + CSS + JavaScript sin frameworks ni librerías externas (solo Google Fonts).
-- Los datos se guardan con claude.use("db"), una API tipo Firestore: collection().doc().set/delete/onSnapshot.
+- HTML + CSS + JavaScript sin frameworks; solo supabase-js y Google Fonts. Se publica como sitio estático (GitHub Pages).
+- Login y datos con Supabase (supabase-js v2): tabla docs (col, id, data jsonb) con RLS por lista de miembros y Realtime. Ver supabase.sql y el objeto S en app.js.
 - Prohibido alert/confirm/prompt. Todo dato compartido se escapa. Los links solo pueden ser https.
 
 Quiero que hagas tres cosas, en este orden:

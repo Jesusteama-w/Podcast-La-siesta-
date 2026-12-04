@@ -212,3 +212,11 @@ details.hechas summary{cursor:pointer;font-weight:800;color:var(--muted);min-hei
 .toast.on{transform:translateX(-50%)}
 @media(prefers-reduced-motion:reduce){.toast{transition:none}}
 .wb-wrap.full{position:fixed;inset:0;z-index:50;height:100vh;border-radius:0;border:0}
+
+/* pantalla de entrada */
+.login{min-height:calc(100vh - 64px);display:grid;place-items:center;padding:24px 16px;background:radial-gradient(circle at 20% 10%,rgba(62,224,106,.25),transparent 50%),radial-gradient(circle at 90% 90%,rgba(255,62,165,.18),transparent 45%)}
+.login-caja{background:#fff;border:2px solid var(--line);border-radius:22px;padding:28px;width:min(400px,100%);box-shadow:0 12px 40px rgba(11,79,39,.12)}
+.login-caja .campo{margin-bottom:12px}
+.marca.grande{font-size:40px;color:var(--F);line-height:1;margin-bottom:8px}
+.error{background:#FFE3EC;color:var(--rojo);padding:8px 12px;border-radius:10px;font-weight:600;font-size:15px}
+body.fuera .tabs,body.fuera .yo,body.fuera main{display:none}

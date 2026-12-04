@@ -1,6 +1,6 @@
 /* La Santa Siesta: app del equipo
    Secciones: inicio, calendario, tareas, guiones (estilo notas), pizarrón.
-   Datos: base compartida del artefacto (claude.use("db")); sin ella, guarda en este navegador. */
+   Datos y login: Supabase (config.js + supabase.sql). Sin configurar, guarda en este navegador ("modo prueba"). */
 'use strict';
 
 /* ---------- utilidades ---------- */
@@ -76,27 +76,73 @@ function ask(txt, si = 'Sí, borrar') {
   });
 }
 
-/* ---------- guardado: base compartida o este navegador ---------- */
+/* ---------- guardado: Supabase o este navegador ---------- */
+const CFG = window.LSS_CONFIG || {};
+function cargarScript(src) {
+  return new Promise((ok, mal) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = mal; document.head.appendChild(s); });
+}
 const S = {
-  db: null, local: true, soloLeer: false, colas: {}, subs: {},
+  sb: null, local: true, soloLeer: false, colas: {}, subs: {}, mapas: {}, canal: null, conectado: false,
   async init() {
-    let db = null;
-    try { if (window.claude && typeof window.claude.use === 'function') db = await window.claude.use('db'); } catch (e) { db = null; }
-    this.db = db; this.local = !db;
-    if (this.local) addEventListener('storage', e => { if (e.key && e.key.startsWith('lss:')) this.avisar(e.key.slice(4)); });
+    const url = safeUrl(CFG.supabaseUrl), key = str(CFG.supabaseKey).trim();
+    if (url && key) {
+      await cargarScript('vendor/supabase.js');
+      this.sb = window.supabase.createClient(url, key, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } });
+      this.local = false;
+    } else addEventListener('storage', e => { if (e.key && e.key.startsWith('lss:')) this.avisar(e.key.slice(4)); });
   },
   leerLocal(col) { try { return JSON.parse(localStorage.getItem('lss:' + col) || '{}') || {}; } catch (e) { return {}; } },
   avisar(col) { (this.subs[col] || []).forEach(f => f()); },
   watch(col, cb, alListo) {
-    if (this.local) {
-      const leer = () => cb(Object.entries(this.leerLocal(col)).map(([id, v]) => ({ ...v, id })));
-      (this.subs[col] = this.subs[col] || []).push(leer); leer(); alListo && alListo();
-      return () => { this.subs[col] = this.subs[col].filter(f => f !== leer); };
+    let emitir;
+    if (this.local) emitir = () => cb(Object.entries(this.leerLocal(col)).map(([id, v]) => ({ ...v, id })));
+    else {
+      if (!this.mapas[col]) this.mapas[col] = new Map();
+      emitir = () => cb([...(this.mapas[col] || new Map()).values()].map(r => ({ ...(r.data || {}), id: r.id })));
     }
-    return this.db.collection(col).onSnapshot(
-      s => { cb(s.docs.map(d => ({ ...d.data(), id: d.id }))); if (!s.metadata.fromCache) alListo && alListo(); },
-      e => { alListo && alListo(e); if (e.code !== 'revoked') toast('Se cortó la conexión con los datos. Recargá la página.'); }
-    );
+    (this.subs[col] = this.subs[col] || []).push(emitir);
+    if (this.local) { emitir(); alListo && alListo(); }
+    else {
+      this.abrirCanal();
+      this.traer(col).then(() => alListo && alListo(), e => { alListo && alListo(e); this.fallo(e, true); });
+    }
+    return () => {
+      this.subs[col] = (this.subs[col] || []).filter(f => f !== emitir);
+      if (!this.subs[col].length) { delete this.subs[col]; delete this.mapas[col]; }
+    };
+  },
+  /* trae todo lo de una sección, de a 1000 filas */
+  async traer(col) {
+    const desde = Date.now(), filas = [];
+    for (let i = 0; ; i += 1000) {
+      const { data, error } = await this.sb.from('docs').select('id,data,updated_at').eq('col', col).order('id').range(i, i + 999);
+      if (error) throw error;
+      filas.push(...data); if (data.length < 1000) break;
+    }
+    const viejo = this.mapas[col]; if (!viejo) return;
+    const nuevo = new Map(filas.map(r => [r.id, r]));
+    for (const [id, r] of viejo) if (r._t && r._t >= desde) { if (r._borrado) nuevo.delete(id); else nuevo.set(id, r); }
+    this.mapas[col] = nuevo; this.avisar(col);
+  },
+  /* cambios en vivo: un solo canal para toda la tabla */
+  abrirCanal() {
+    if (this.canal) return;
+    this.canal = this.sb.channel('lss-docs')
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'docs' }, p => {
+        const r = p.eventType === 'DELETE' ? p.old : p.new; if (!r || !r.col) return;
+        const m = this.mapas[r.col]; if (!m) return;
+        if (p.eventType === 'DELETE') m.delete(r.id); else m.set(r.id, { id: r.id, data: r.data, updated_at: r.updated_at, _t: Date.now() });
+        this.avisar(r.col);
+      })
+      .subscribe(st => {
+        if (st === 'SUBSCRIBED') {
+          if (this.conectado === 'cortado') { Object.keys(this.mapas).forEach(c => this.traer(c).catch(() => {})); aviso(''); }
+          this.conectado = true;
+        } else if (st === 'CHANNEL_ERROR' || st === 'TIMED_OUT' || st === 'CLOSED') {
+          if (this.conectado === true) aviso('Se cortó la conexión en vivo. Reintentando… (si tarda, recargá la página)');
+          this.conectado = 'cortado';
+        }
+      });
   },
   encolar(clave, fn) {
     const p = (this.colas[clave] || Promise.resolve()).then(fn, fn);
@@ -104,32 +150,79 @@ const S = {
     return p;
   },
   put(col, id, data) {
-    if (this.soloLeer) { toast('Tenés acceso solo para mirar.'); return Promise.reject(new Error('solo lectura')); }
+    if (this.soloLeer) { toast('Tu cuenta no puede cambiar cosas.'); return Promise.reject(new Error('solo lectura')); }
+    if (!this.local) { const m = this.mapas[col]; if (m) { m.set(id, { id, data, updated_at: new Date().toISOString(), _t: Date.now() }); this.avisar(col); } }
     return this.encolar(col + '/' + id, async () => {
       if (this.local) { const o = this.leerLocal(col); o[id] = data; localStorage.setItem('lss:' + col, JSON.stringify(o)); this.avisar(col); return; }
-      try { await this.db.collection(col).doc(id).set(data); } catch (e) { this.fallo(e); throw e; }
+      const { error } = await this.sb.from('docs').upsert({ col, id, data });
+      if (error) { this.fallo(error); this.traer(col).catch(() => {}); throw error; }
     });
   },
   del(col, id) {
-    if (this.soloLeer) { toast('Tenés acceso solo para mirar.'); return Promise.reject(new Error('solo lectura')); }
+    if (this.soloLeer) { toast('Tu cuenta no puede cambiar cosas.'); return Promise.reject(new Error('solo lectura')); }
+    if (!this.local) { const m = this.mapas[col]; if (m && m.has(id)) { m.set(id, { id, _borrado: true, _t: Date.now() }); m.delete(id); this.avisar(col); } }
     return this.encolar(col + '/' + id, async () => {
       if (this.local) { const o = this.leerLocal(col); delete o[id]; localStorage.setItem('lss:' + col, JSON.stringify(o)); this.avisar(col); return; }
-      try { await this.db.collection(col).doc(id).delete(); } catch (e) { this.fallo(e); throw e; }
+      const { error } = await this.sb.from('docs').delete().eq('col', col).eq('id', id);
+      if (error) { this.fallo(error); this.traer(col).catch(() => {}); throw error; }
     });
   },
-  fallo(e) {
-    const c = e && e.code;
-    if (c === 'invalid_argument') { this.soloLeer = true; aviso('Tu cuenta puede mirar pero no cambiar cosas. Pedile a Elías que te comparta la app como “Colaborador”.'); }
-    else if (c === 'quota_exceeded') toast('La base está llena: borren pizarrones o guiones viejos.');
-    else if (c === 'resource_exhausted') toast('Demasiados cambios seguidos, esperá un toque.');
-    else toast('No se pudo guardar. Probá de nuevo.');
+  fallo(e, leyendo) {
+    const c = e && e.code, msg = str(e && e.message);
+    if (c === '42501' || /row-level security/i.test(msg)) { this.soloLeer = true; aviso('Tu mail no está en la lista del equipo, así que no podés cambiar nada. Pedile a Elías que te agregue.'); }
+    else if (c === '23514') toast('Eso es demasiado largo para guardarlo. Partilo en dos.');
+    else if (c === '42P01' || /relation .* does not exist|schema cache/i.test(msg)) aviso('Falta crear las tablas en Supabase: corré el archivo supabase.sql en el SQL Editor.');
+    else if (/fetch|network/i.test(msg)) toast('Sin conexión. Revisá internet.');
+    else toast(leyendo ? 'No se pudieron traer los datos. Recargá la página.' : 'No se pudo guardar. Probá de nuevo.');
   }
 };
 function aviso(t) { const a = $('#aviso'); a.textContent = t; a.hidden = !t; }
 
+/* ---------- entrar con mail y contraseña ---------- */
+function errLogin(id, t) { const e = $(id); e.textContent = t || ''; e.hidden = !t; }
+function mostrarLogin(form, msg) {
+  document.body.classList.add('fuera'); $('#login').hidden = false;
+  $('#fLogin').hidden = form !== 'login'; $('#fNueva').hidden = form !== 'nueva';
+  errLogin('#lgErr', form === 'login' ? msg : ''); errLogin('#lgErr2', form === 'nueva' ? msg : '');
+  setTimeout(() => { const i = form === 'login' ? $('#lgMail') : $('#lgNueva'); i && i.focus(); }, 30);
+}
+function ocultarLogin() { document.body.classList.remove('fuera'); $('#login').hidden = true; }
+function pedirLogin(msg) {
+  mostrarLogin('login', msg);
+  return new Promise(res => {
+    $('#fLogin').onsubmit = async ev => {
+      ev.preventDefault(); const b = $('#lgOk'); b.disabled = true; b.textContent = 'Entrando…'; errLogin('#lgErr', '');
+      const { data, error } = await S.sb.auth.signInWithPassword({ email: $('#lgMail').value.trim(), password: $('#lgPass').value });
+      b.disabled = false; b.textContent = 'Entrar';
+      if (error) return errLogin('#lgErr', /invalid login/i.test(error.message) ? 'El mail o la contraseña no coinciden.' : /fetch|network/i.test(error.message) ? 'Sin conexión. Revisá internet.' : 'No se pudo entrar: ' + error.message);
+      $('#lgPass').value = ''; res(data.session);
+    };
+  });
+}
+function pedirNueva() {
+  mostrarLogin('nueva');
+  return new Promise(res => {
+    $('#fNueva').onsubmit = async ev => {
+      ev.preventDefault(); const v = $('#lgNueva').value;
+      if (v.length < 8) return errLogin('#lgErr2', 'Tiene que tener al menos 8 caracteres.');
+      const { error } = await S.sb.auth.updateUser({ password: v });
+      if (error) return errLogin('#lgErr2', 'No se pudo cambiar: ' + error.message);
+      $('#lgNueva').value = ''; toast('Contraseña nueva guardada'); res();
+    };
+  });
+}
+document.addEventListener('click', async ev => {
+  if (!ev.target.closest('#lgOlvide')) return;
+  const mail = $('#lgMail').value.trim();
+  if (!mail) { errLogin('#lgErr', 'Escribí tu mail arriba y tocá de nuevo.'); $('#lgMail').focus(); return; }
+  const { error } = await S.sb.auth.resetPasswordForEmail(mail, { redirectTo: location.origin + location.pathname });
+  errLogin('#lgErr', error ? 'No se pudo mandar el mail: ' + error.message : '');
+  if (!error) toast('Si el mail está registrado, te llega un link para elegir otra contraseña.');
+});
+
 /* ---------- estado ---------- */
 const D = { eventos: [], tareas: [], guiones: [], pizarras: [], ajustes: {} };
-let YO = '', UID = null;
+let YO = '', MAIL = '';
 const meetGrupo = () => safeUrl(D.ajustes.meet);
 const meetDe = e => safeUrl(e.meet) || ((e.tipo === 'reunion' || e.tipo === 'programa') ? meetGrupo() : '');
 const ordenEv = (a, b) => (str(a.fecha) + str(a.hora)).localeCompare(str(b.fecha) + str(b.hora));
@@ -137,7 +230,6 @@ const tareasDe = id => D.tareas.filter(t => t.eventoId === id);
 
 async function guardarYo(id) {
   YO = id; localStorage.setItem('lss-yo', id);
-  if (!S.local && UID) { try { await S.db.doc('data/users/' + UID + '/perfil').set({ integrante: id }); } catch (e) { /* se queda en este navegador */ } }
   pintarYo(); render();
 }
 function pintarYo() {
@@ -719,11 +811,14 @@ document.addEventListener('change', ev => {
 document.addEventListener('keydown', ev => { if (ev.key === 'Escape' && $('#wbWrap.full')) presentar(false); });
 addEventListener('resize', () => { if ($('#wbWrap')) ajustarZoom(0); });
 
-/* ---------- ¿quién sos? + link de Meet ---------- */
+/* ---------- mi cuenta + link de Meet ---------- */
 function abrirYo() {
-  const d = $('#dlgYo');
-  d.innerHTML = `<h2>¿Quién sos?</h2><p class="muted" style="margin-top:-6px">Así te mostramos tus tareas. Se guarda solo para vos.</p>
-    <div class="soy">${M.map(m => `<button type="button" data-soy="${m.id}" class="${m.id === YO ? 'on' : ''}" aria-pressed="${m.id === YO}"><i style="--c:${m.c}">${m.n[0]}</i>${m.n}</button>`).join('')}</div>
+  const d = $('#dlgYo'), m = mem(YO);
+  const quien = S.local
+    ? `<h2>¿Quién sos?</h2><p class="muted" style="margin-top:-6px">En modo prueba elegís a mano. Con Supabase lo sabe por tu mail.</p>
+       <div class="soy">${M.map(x => `<button type="button" data-soy="${x.id}" class="${x.id === YO ? 'on' : ''}" aria-pressed="${x.id === YO}"><i style="--c:${x.c}">${x.n[0]}</i>${x.n}</button>`).join('')}</div>`
+    : `<h2>Tu cuenta</h2><div class="fila">${m ? chip(m.id) : ''}<span class="muted">${esc(MAIL)}</span><span style="flex:1"></span><button type="button" class="btn ghost chico" id="yoSalir">Salir</button></div>`;
+  d.innerHTML = `${quien}
     <div class="bloque"><label for="yoMeet">Link fijo de la Meet del grupo</label>
       <div class="fila"><input id="yoMeet" type="url" placeholder="https://meet.google.com/abc-defg-hij" value="${esc(D.ajustes.meet)}" style="flex:1"><button type="button" class="btn chico" id="yoMeetOk">Guardar link</button></div>
       <p class="muted" style="font-size:14px">Creen una reunión fija en Meet (la misma para siempre) y péguenla acá: aparece en el botón de arriba para todos.</p></div>
@@ -734,6 +829,7 @@ $('#dlgYo').addEventListener('click', async ev => {
   const b = ev.target.closest('button'); if (!b) return;
   if (b.dataset.soy) { await guardarYo(b.dataset.soy); $$('#dlgYo [data-soy]').forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b); }); }
   if (b.id === 'yoOk') $('#dlgYo').close();
+  if (b.id === 'yoSalir') { await S.sb.auth.signOut(); location.replace(location.pathname); }
   if (b.id === 'yoMeetOk') {
     const v = $('#yoMeet').value.trim();
     if (v && !safeUrl(v)) return toast('El link tiene que empezar con https://');
@@ -742,21 +838,39 @@ $('#dlgYo').addEventListener('click', async ev => {
 });
 
 /* ---------- arranque ---------- */
-(async function inicio() {
-  await S.init();
-  YO = localStorage.getItem('lss-yo') || '';
-  if (S.local) aviso('Modo prueba: los datos se guardan solo en este navegador. Abrí la app desde Claude para compartirlos con el grupo.');
-  else {
-    let user = null; try { user = await window.claude.use('user'); } catch (e) { user = null; }
-    if (user) {
-      try { UID = await user.id(); } catch (e) { UID = null; }
-      try { if ((await user.can('data.write')) === false) { S.soloLeer = true; aviso('Podés mirar todo, pero para cambiar cosas pedile a Elías que te comparta la app como “Colaborador”.'); } } catch (e) { /* sin dato */ }
-    }
-    if (UID) { try { const s = await S.db.doc('data/users/' + UID + '/perfil').get(); const i = s.exists && str(s.data().integrante); if (mem(i)) { YO = i; localStorage.setItem('lss-yo', i); } } catch (e) { /* sigue */ } }
+async function entrar() {
+  /* vuelve del mail de "me olvidé la contraseña" */
+  const recupera = /type=recovery/.test(location.hash);
+  let quiereNueva = false;
+  S.sb.auth.onAuthStateChange(ev => {
+    if (ev === 'PASSWORD_RECOVERY') quiereNueva = true;
+    if (ev === 'SIGNED_OUT' && entrar.listo) location.replace(location.pathname);
+  });
+  let { data: { session } } = await S.sb.auth.getSession();
+  if (recupera || quiereNueva) { if (location.hash) history.replaceState(null, '', location.pathname); if (session) await pedirNueva(); }
+  let msg = '';
+  for (;;) {
+    if (!session) session = await pedirLogin(msg);
+    MAIL = str(session.user && session.user.email).toLowerCase();
+    const { data, error } = await S.sb.from('miembros').select('email,integrante');
+    if (error && /relation .* does not exist|schema cache/i.test(error.message)) { ocultarLogin(); aviso('Falta crear las tablas en Supabase: corré el archivo supabase.sql en el SQL Editor.'); return false; }
+    const yo = (data || []).find(r => str(r.email).toLowerCase() === MAIL);
+    if (yo && mem(yo.integrante)) { YO = yo.integrante; break; }
+    await S.sb.auth.signOut(); session = null;
+    msg = error ? 'No se pudo comprobar tu cuenta. Probá de nuevo.' : 'Tu mail no está en la lista del equipo. Pedile a Elías que lo agregue.';
   }
+  ocultarLogin(); entrar.listo = true;
+  return true;
+}
+(async function inicio() {
+  try { await S.init(); } catch (e) { aviso('No se pudo cargar la conexión con la base. Recargá la página.'); $('#vista').innerHTML = ''; return; }
+  if (S.local) {
+    YO = localStorage.getItem('lss-yo') || '';
+    aviso('Modo prueba: los datos se guardan solo en este navegador. Para compartirlos con el grupo, completá config.js con los datos de Supabase.');
+  } else if (!(await entrar())) { $('#vista').innerHTML = ''; return; }
   let listos = 0; const total = 5;
   const espera = setTimeout(() => { if (listos < total) aviso('Todavía no pude traer los datos del grupo. Revisá la conexión; lo que ves puede estar desactualizado.'); }, 10000);
-  const listo = e => { if (e) { clearTimeout(espera); return; } if (++listos === total) { clearTimeout(espera); if (!S.local && !S.soloLeer) aviso(''); } };
+  const listo = e => { if (e) { clearTimeout(espera); return; } if (++listos === total) clearTimeout(espera); };
   let primero = true;
   const tras = () => { if (primero) return; pintarYo(); if (!ED && !$('#dlgEvento').open) render(); else if (ED) alCambiarGuiones(); if ($('#dlgEvento').open && !evEdit.nuevo) { const el = $('#evTs'); if (el) el.innerHTML = tareasDe(evEdit.id).sort((a, b) => str(a.fecha).localeCompare(str(b.fecha))).map(filaTarea).join('') || '<p class="muted">Sin tareas todavía.</p>'; } };
   S.watch('eventos', d => { D.eventos = d.filter(e => parse(e.fecha)); tras(); }, listo);
@@ -766,5 +880,5 @@ $('#dlgYo').addEventListener('click', async ev => {
   S.watch('ajustes', d => { D.ajustes = d.find(x => x.id === 'general') || {}; tras(); }, listo);
   primero = false;
   pintarYo(); render(true);
-  if (!YO) abrirYo();
+  if (S.local && !YO) abrirYo();
 })();
