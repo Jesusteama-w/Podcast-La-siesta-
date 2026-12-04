@@ -46,6 +46,12 @@ create policy docs_crear on public.docs for insert to authenticated with check (
 create policy docs_cambiar on public.docs for update to authenticated using (public.es_miembro()) with check (public.es_miembro());
 create policy docs_borrar on public.docs for delete to authenticated using (public.es_miembro());
 
+-- 4b. Permisos de la API: solo quien inició sesión puede usar estas tablas (las reglas de arriba deciden qué ve).
+grant usage on schema public to authenticated;
+grant select on public.miembros to authenticated;
+grant select, insert, update, delete on public.docs to authenticated;
+revoke all on public.miembros, public.docs from anon;
+
 -- 5. Cambios en vivo (que todos vean lo que escribe el resto al instante).
 alter table public.docs replica identity full;
 do $$ begin
