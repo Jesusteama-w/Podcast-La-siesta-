@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Intro del vivo</title>
+<link rel="stylesheet" href="estilo.css">
+<style>
+.a{opacity:0;animation:pop .7s cubic-bezier(.3,1.6,.5,1) forwards;animation-delay:var(--d,0s)}
+@keyframes pop{0%{opacity:0;transform:scale(.2) rotate(-12deg)}100%{opacity:1;transform:none}}
+.zz{position:absolute;left:760px;top:330px;width:420px;animation:sube 1.6s ease-out forwards}
+@keyframes sube{0%{opacity:0;transform:translateY(60px)}25%{opacity:1}80%{opacity:1}100%{opacity:0;transform:translateY(-120px)}}
+.ring{position:absolute;inset:0;display:grid;place-items:center;opacity:0;animation:ring .9s 1.3s forwards}
+.ring b{font:260px/1 var(--disp);color:var(--pink);-webkit-text-stroke:18px var(--plum);paint-order:stroke;text-shadow:0 0 0 var(--cream),14px 14px 0 var(--cream);animation:tiembla .09s 1.3s 8 linear}
+@keyframes ring{0%{opacity:0}10%,80%{opacity:1}100%{opacity:0}}
+@keyframes tiembla{0%{transform:rotate(-4deg)}50%{transform:rotate(4deg) translateX(10px)}100%{transform:rotate(-4deg)}}
+.flash{position:absolute;inset:0;background:var(--pink);opacity:0;animation:flash .5s 1.3s}
+@keyframes flash{0%{opacity:.85}100%{opacity:0}}
+.logo{position:absolute;left:410px;top:70px;width:1100px;--d:2s}
+.logo .swoosh{transform-box:fill-box;transform-origin:left;transform:scaleX(0);animation:traza .5s 2.6s ease-out forwards}
+@keyframes traza{to{transform:scaleX(1)}}
+.fichas{position:absolute;left:0;right:0;top:720px;display:flex;justify-content:center;gap:56px;--fs:130px}
+.vivo{position:absolute;left:0;right:0;top:960px;text-align:center}
+.vivo .pill{--d:5.4s;background:var(--lime);color:var(--plum)}
+.vivo .pill i{display:inline-block;width:30px;height:30px;border-radius:50%;background:var(--pink);margin-right:16px;vertical-align:4px;animation:late 1s 6s infinite}
+@keyframes late{50%{opacity:.2}}
+</style></head>
+<body class="fondo"><div class="stage">
+ <div class="puntos"></div>
+ <div class="flash"></div>
+ <svg class="zz" viewBox="-20 -120 160 140" id="zz"></svg>
+ <div class="ring"><b>¡RIIING!</b></div>
+ <div class="logo a" data-lss="logo"></div>
+ <div class="fichas" id="fichas"></div>
+ <div class="vivo"><span class="pill a"><i></i>EN VIVO EN PODCAFÉ</span></div>
+</div>
+<button class="replay" type="button">Repetir</button>
+<script src="marca.js"></script><script src="escala.js"></script>
+<script>{
+document.getElementById('zz').innerHTML=LSS.zzz(0,0,1.6);
+document.getElementById('fichas').innerHTML=LSS.INTEGRANTES.map((m,i)=>`<span class="a" style="--d:${3.5+i*.18}s">${LSS.ficha(m)}</span>`).join('');
+}</script>
+</body></html>

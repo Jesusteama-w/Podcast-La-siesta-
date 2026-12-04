@@ -1,0 +1,11 @@
+# La Santa Siesta
+
+Podcast en vivo de seis adolescentes para el canal de Podcafé.
+
+- `index.html`: manual de marca (logo, colores, tipografías, edición) con los gráficos del vivo funcionando.
+- `obs/`: gráficos para OBS (Fuente de navegador, 1920×1080): `empezamos`, `intro`, `zocalo`, `segmento`, `pausa`, `cierre`.
+  Nombres, colores y próximo vivo se editan en `obs/marca.js`.
+- `guion/plantilla-guion.md`: guion modelo con roles y en qué momento sale cada gráfico.
+
+Tipografías (Google Fonts, gratis): Lilita One, Shrikhand, Outfit.
+Colores: ciruela `#3B0A33`, rosa `#FF2D8A`, lima `#B5D334`, crema `#FFF6E6`.

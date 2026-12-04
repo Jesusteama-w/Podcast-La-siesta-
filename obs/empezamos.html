@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Empezamos en breve</title>
+<link rel="stylesheet" href="estilo.css">
+<style>
+.logo{position:absolute;left:60px;top:120px;width:960px;animation:mece 3.2s ease-in-out infinite alternate}
+@keyframes mece{from{transform:rotate(-2deg)}to{transform:rotate(2deg) translateY(-14px)}}
+.der{position:absolute;left:1080px;top:150px;width:760px}
+.der h2{margin:0;font:800 56px/1.1 var(--txt)}
+.reloj{font:250px/1 var(--disp);color:var(--cream);-webkit-text-stroke:16px var(--plum);paint-order:stroke;text-shadow:12px 12px 0 var(--pink);font-variant-numeric:tabular-nums;margin:10px 0 24px}
+.der p{font:600 40px/1.25 var(--txt);margin:0;max-width:740px}
+.der p b{color:var(--lime)}
+.fichas{position:absolute;left:120px;top:690px;display:flex;gap:44px;--fs:104px}
+.cinta{bottom:0}
+</style></head>
+<body class="fondo"><div class="stage">
+ <div class="puntos"></div>
+ <div class="logo" data-lss="logo"></div>
+ <div class="der">
+  <h2>Empezamos en</h2>
+  <div class="reloj" id="reloj">5:00</div>
+  <p>Mientras tanto, contanos en el chat: <b>¿cómo viene tu semana?</b></p>
+ </div>
+ <div class="fichas" id="fichas"></div>
+ <div class="cinta"><span id="cinta"></span></div>
+</div>
+<script src="marca.js"></script><script src="escala.js"></script>
+<script>{
+document.getElementById('fichas').innerHTML=LSS.INTEGRANTES.map(m=>LSS.ficha(m)).join('');
+const t=' LA SANTA SIESTA ✚ EN VIVO EN PODCAFÉ ✚ DEJÁ TU PREGUNTA EN EL CHAT ✚ ';
+document.getElementById('cinta').textContent=t.repeat(6);
+const min=parseFloat(LSSq.get('min')||'5');const fin=Date.now()+min*60000;const r=document.getElementById('reloj');
+const tick=()=>{const s=Math.max(0,Math.round((fin-Date.now())/1000));r.textContent=s?`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`:'¡Ya!';};
+tick();setInterval(tick,500);
+}</script>
+</body></html>

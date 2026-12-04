@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zócalo con nombre</title>
+<link rel="stylesheet" href="estilo.css">
+<style>
+body.demo .stage{background:linear-gradient(160deg,#5a2150,#2A0624)}
+.z{position:absolute;left:90px;bottom:90px;display:flex;align-items:center;gap:0;--fs:170px}
+.z .ficha{position:relative;z-index:2;animation:entra .6s cubic-bezier(.3,1.5,.5,1) both}
+.caja{margin-left:-40px;padding:18px 48px 22px 70px;background:var(--plum);border:8px solid var(--cream);border-radius:0 40px 40px 0;animation:abre .5s .15s cubic-bezier(.2,.9,.3,1) both;transform-origin:left}
+.caja h3{margin:0;font:92px/1 var(--disp);color:var(--cream);white-space:nowrap}
+.caja p{margin:10px 0 0;display:inline-block;background:var(--c);color:var(--plum);font:800 34px/1 var(--txt);padding:8px 18px 10px;border-radius:999px;white-space:nowrap}
+.z.sale .ficha{animation:sale .4s .2s ease-in both}.z.sale .caja{animation:cierra .35s ease-in both}
+@keyframes entra{from{transform:scale(0) rotate(-90deg)}to{transform:none}}
+@keyframes abre{from{transform:scaleX(0);opacity:0}to{transform:none;opacity:1}}
+@keyframes cierra{to{transform:scaleX(0);opacity:0}}
+@keyframes sale{to{transform:scale(0) rotate(90deg)}}
+</style></head>
+<body><div class="stage"><div id="z"></div></div>
+<script src="marca.js"></script><script src="escala.js"></script>
+<script>{
+const q=LSSq,box=document.getElementById('z');
+const pinta=m=>{box.innerHTML=`<div class="z" style="--c:${m.color}">${LSS.ficha(m,{nombre:false})}<div class="caja"><h3></h3><p></p></div></div>`;box.querySelector('h3').textContent=m.nombre;box.querySelector('p').textContent=m.rol;};
+const L=LSS.INTEGRANTES;
+let m=L.find(x=>x.id===q.get('p'))||L[0];
+if(q.get('nombre'))m={corto:q.get('nombre'),nombre:q.get('nombre'),rol:q.get('rol')||'',color:q.get('color')?'#'+q.get('color'):LSS.C.pink};
+if(q.has('demo')||q.has('ciclo')){let i=0;const go=()=>{pinta(L[i%L.length]);setTimeout(()=>box.firstChild.classList.add('sale'),3300);i++;};go();setInterval(go,4000);}
+else pinta(m);
+}</script>
+</body></html>

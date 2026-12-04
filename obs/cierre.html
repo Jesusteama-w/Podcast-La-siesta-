@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cierre del vivo</title>
+<link rel="stylesheet" href="estilo.css">
+<style>
+.a{opacity:0;animation:pop .7s cubic-bezier(.3,1.6,.5,1) forwards;animation-delay:var(--d,0s)}
+@keyframes pop{0%{opacity:0;transform:scale(.2) rotate(10deg)}100%{opacity:1;transform:none}}
+.logo{position:absolute;left:720px;top:24px;width:480px;--d:.2s}
+h1{position:absolute;left:0;right:0;top:350px;margin:0;text-align:center;font:150px/1 var(--scr);color:var(--pink);-webkit-text-stroke:14px var(--plum);paint-order:stroke;text-shadow:10px 10px 0 var(--cream);--d:1s}
+.fichas{position:absolute;left:0;right:0;top:540px;display:flex;justify-content:center;gap:50px;--fs:110px}
+.prox{position:absolute;left:0;right:0;top:800px;text-align:center}
+.prox .pill{--d:4.2s;background:var(--lime);color:var(--plum)}
+.sus{position:absolute;left:0;right:0;top:950px;text-align:center;font:800 46px/1 var(--txt);--d:5s}
+.sus b{color:var(--lime)}
+.negro{position:absolute;inset:0;background:var(--plum2);opacity:0;animation:fade 1.2s 9s forwards}
+.negro div{position:absolute;inset:0;display:grid;place-items:center;font:64px var(--disp);color:var(--cream)}
+@keyframes fade{to{opacity:1}}
+</style></head>
+<body class="fondo"><div class="stage">
+ <div class="puntos"></div>
+ <div class="logo a" data-lss="logo"></div>
+ <h1 class="a">Gracias por la siesta</h1>
+ <div class="fichas" id="fichas"></div>
+ <div class="prox"><span class="pill a" id="prox"></span></div>
+ <div class="sus a">Suscribite a <b>Podcafé</b> y activá la campanita</div>
+ <div class="negro"><div>Nos vemos en la próxima siesta</div></div>
+</div>
+<button class="replay" type="button">Repetir</button>
+<script src="marca.js"></script><script src="escala.js"></script>
+<script>{
+document.getElementById('fichas').innerHTML=LSS.INTEGRANTES.map((m,i)=>`<span class="a" style="--d:${2+i*.2}s">${LSS.ficha(m)}</span>`).join('');
+document.getElementById('prox').textContent='Próximo vivo: '+(LSSq.get('prox')||LSS.PROXIMO_VIVO);
+}</script>
+</body></html>

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Volvemos en un toque</title>
+<link rel="stylesheet" href="estilo.css">
+<style>
+.alm{position:absolute;left:560px;top:120px;width:800px;animation:respira 3s ease-in-out infinite}
+@keyframes respira{50%{transform:scale(1.04,.97) translateY(8px)}}
+.zs{position:absolute;left:1340px;top:300px;width:220px}
+.zs svg{position:absolute;width:220px;opacity:0;animation:z 4.5s linear infinite}
+.zs svg:nth-child(2){animation-delay:1.5s}.zs svg:nth-child(3){animation-delay:3s}
+@keyframes z{0%{opacity:0;transform:translate(0,120px) scale(.5)}20%{opacity:1}100%{opacity:0;transform:translate(120px,-160px) scale(1.1) rotate(12deg)}}
+h1{position:absolute;left:0;right:0;top:600px;margin:0;text-align:center;font:150px/1 var(--scr);color:var(--pink);-webkit-text-stroke:14px var(--plum);paint-order:stroke;text-shadow:10px 10px 0 var(--cream)}
+.sub{position:absolute;left:0;right:0;top:810px;text-align:center;font:800 46px/1 var(--txt)}
+.cinta{bottom:0}
+</style></head>
+<body class="fondo"><div class="stage">
+ <div class="puntos"></div>
+ <div class="alm" data-lss="almohada"></div>
+ <div class="zs" id="zs"></div>
+ <h1>Volvemos en un toque</h1>
+ <div class="sub">Aprovechá: estirate, tomá agua y dejá tu pregunta en el chat</div>
+ <div class="cinta"><span id="cinta"></span></div>
+</div>
+<script src="marca.js"></script><script src="escala.js"></script>
+<script>{
+const z=`<svg viewBox="-20 -120 160 140">${LSS.zzz(0,0,1.4)}</svg>`;document.getElementById('zs').innerHTML=z+z+z;
+document.getElementById('cinta').textContent=' PAUSA ✚ LA SANTA SIESTA ✚ YA VOLVEMOS ✚ '.repeat(8);
+}</script>
+</body></html>
