@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>La Santa Siesta: logo foco</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Outfit:wght@400;600;800&display=swap">
+<style>
+/* VOICE  occasion: propuesta de logo para que el grupo elija
+   IDEA   el haz de luz del escenario: las letras llenan la luz, como en el logo del teatro de referencia
+   PICTURE tres logos grandes, cada uno con otra fuente de luz: foco, cruz y micrófono
+   COLOUR crema de papel, verde eléctrico para la luz, verde bosque para letras, rosa como chispa
+   TYPE   Lilita One apretada dentro del haz + Outfit para el texto
+   LAYOUT título arriba; tres columnas de logos; debajo cada uno en fondo oscuro y en miniatura; en el teléfono se apila */
+:root{color-scheme:light;--G:#3EE06A;--F:#0B4F27;--P:#FF3EA5;--C:#FFF6E6;--bg:#F4FAF5;--muted:#476452}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--F);font:17px/1.55 'Outfit',system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4.5vw,60px) max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+h1,h2{font-family:'Lilita One',sans-serif;font-weight:400;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,4.6vw,52px);margin-bottom:10px}
+h2{font-size:26px;margin:14px 0 4px}
+.lead{font-size:19px;max-width:66ch;margin:0;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:28px;margin-top:28px}
+.main{background:var(--C);border:4px solid var(--F);border-radius:24px;box-shadow:7px 7px 0 var(--F);aspect-ratio:4/5;display:grid;place-items:center;padding:6%}
+.main svg{width:100%;height:100%}
+.apps{display:grid;grid-template-columns:1.6fr 1fr;gap:12px;margin-top:14px}
+.dark{background:var(--F);border-radius:18px;aspect-ratio:1;display:grid;place-items:center;padding:8%}
+.dark svg,.av svg{width:100%;height:100%}
+.av{border-radius:50%;background:var(--C);aspect-ratio:1;display:grid;place-items:center;padding:12%;border:4px solid var(--F);align-self:center}
+.card p{margin:4px 0 0;font-size:15px;color:var(--muted)}
+details{margin-top:10px}
+summary{cursor:pointer;font-weight:800;color:#B0105F;min-height:32px}
+summary:focus-visible,.cp:focus-visible{outline:3px solid var(--G);outline-offset:2px}
+.pt{background:#fff;border:2px solid #D3E6D8;border-radius:12px;padding:10px 12px;font-size:14px;margin:6px 0 8px}
+.cp{font:800 14px 'Outfit';background:var(--F);color:#fff;border:0;border-radius:99px;padding:10px 16px;min-height:44px;cursor:pointer}
+.why{background:var(--F);color:var(--C)}
+.why ul{margin:12px 0 0;padding-left:20px;max-width:80ch}
+.why li{margin-bottom:8px}
+.why .lead{color:#D9F2DF}
+</style></head>
+<body>
+<header class="band"><div class="in">
+ <h1>La Santa Siesta bajo la luz del escenario</h1>
+ <p class="lead">Tomado del logo del teatro que compartieron: un foco proyecta un haz de luz y las letras lo llenan, apretadas y de distintos tamaños. Tres versiones según de dónde sale la luz.</p>
+ <div class="grid" id="grid"></div>
+</div></header>
+<section class="band why"><div class="in">
+ <h2 style="font-size:clamp(28px,3.4vw,40px)">Por qué funciona para ustedes</h2>
+ <ul>
+  <li><b>Tiene un doble sentido:</b> la luz del escenario (es un vivo) y la luz de la fe.</li>
+  <li><b>Es una forma única:</b> ningún programa de Podcafé usa una silueta así. En la grilla, el haz verde se reconoce de lejos.</li>
+  <li><b>El haz solo, sin letras, sirve de ícono:</b> en la foto de perfil, en un sticker o estampado en una gorra.</li>
+  <li><b>Se puede animar fácil:</b> el foco se enciende, el haz se abre y aparecen las letras. Es una intro perfecta.</li>
+ </ul>
+</div></section>
+<script>{
+const G='#3EE06A',F='#0B4F27',P='#FF3EA5',C='#FFF6E6';
+/* haz: borde izquierdo (lx0,y0)->(lx1,y1), borde derecho (rx0,y0)->(rx1,y1) */
+const lerp=(a,b,t)=>a+(b-a)*t;
+function haz(b,rows,ink){
+  const L=y=>lerp(b.lx0,b.lx1,(y-b.y0)/(b.y1-b.y0)),R=y=>lerp(b.rx0,b.rx1,(y-b.y0)/(b.y1-b.y0));
+  return rows.map(r=>{const top=r.y-r.s*.74,pad=r.pad??7;let x=L(top)+pad,w=R(top)-L(top)-pad*2;
+    if(r.w){w=r.w;if(r.al==='r')x=R(top)-pad-w;}
+    return `<text x="${x.toFixed(1)}" y="${r.y}" font-size="${r.s}" textLength="${w.toFixed(1)}" lengthAdjust="spacingAndGlyphs" fill="${r.c||ink}" font-family="Lilita One,Arial Black,sans-serif">${r.t}</text>`;}).join('');
+}
+const poly=b=>`${b.lx0},${b.y0} ${b.rx0},${b.y0} ${b.rx1},${b.y1} ${b.lx1},${b.y1}`;
+function logo(v,ink,beam,sub,sc){
+  sc=sc||ink;let src='',b,rows;
+  if(v==='foco'){
+    b={y0:90,y1:440,lx0:116,lx1:100,rx0:164,rx1:362};
+    src=`<path d="M106 58H92V26h94v32h-14" fill="none" stroke="${sc}" stroke-width="8" stroke-linejoin="round"/><rect x="113" y="36" width="52" height="44" rx="9" fill="${sc}"/><rect x="106" y="76" width="66" height="14" rx="4" fill="${sc}"/><rect x="134" y="16" width="10" height="12" fill="${sc}"/>`;
+  }
+  if(v==='cruz'){
+    b={y0:124,y1:440,lx0:180,lx1:62,rx0:220,rx1:338};
+    src=`<path d="M190 30h20v24h22v20h-22v44h-20v-44h-22v-20h22z" fill="${sc}"/>`;
+  }
+  if(v==='mic'){
+    b={y0:98,y1:440,lx0:124,lx1:100,rx0:170,rx1:362};
+    src=`<g transform="rotate(-28 146 70)" fill="none" stroke="${sc}" stroke-width="9" stroke-linecap="round"><rect x="128" y="22" width="36" height="62" rx="18" fill="${sc}"/><path d="M116 64q0 34 30 34t30-34M146 98v14"/></g><g stroke="${sc===C?F:C}" stroke-width="4" stroke-linecap="round" transform="rotate(-28 146 70)"><path d="M138 38h16M138 49h16M138 60h16"/></g>`;
+  }
+  const sym=v==='cruz';
+  rows=[
+    {t:'SANTA',s:68,y:306},
+    {t:'SIESTA',s:78,y:384},
+    {t:'PODCAST',s:40,y:428,pad:12}
+  ];
+  const L=y=>lerp(b.lx0,b.lx1,(y-b.y0)/(b.y1-b.y0)),R=y=>lerp(b.rx0,b.rx1,(y-b.y0)/(b.y1-b.y0));
+  const ly=234,lt=ly-26,lw=46;
+  const lx=sym?(L(lt)+R(lt))/2-lw/2-22:L(lt)+8;
+  const la=`<text x="${lx.toFixed(1)}" y="${ly}" font-size="36" textLength="${lw}" lengthAdjust="spacingAndGlyphs" fill="${ink}" font-family="Lilita One,Arial Black,sans-serif">LA</text>`;
+  const zz=`<text x="${(lx+lw+6).toFixed(1)}" y="${ly}" font-size="26" fill="${P}" stroke="${ink}" stroke-width="5" paint-order="stroke" font-family="Lilita One" transform="rotate(-10 ${lx+lw+6} ${ly})">zzz</text>`;
+  return `<svg viewBox="40 10 360 450" role="img" aria-label="La Santa Siesta, logo foco">
+   <polygon points="${poly(b)}" fill="${beam}"/>${src}${la}${haz(b,rows,ink)}${zz}</svg>`;
+}
+const V=[
+ ['foco','Foco de escenario','La versión más fiel a la referencia: un reflector arriba que ilumina el nombre. Dice "show en vivo" al instante.',
+  'Logo for a youth podcast "La Santa Siesta" in the style of a theatre spotlight logo: a small black stage spotlight at the top left casting a trapezoid beam of electric green light (#3EE06A) that widens downward to the right. Inside the beam, the words "LA" (small), "SANTA" and "SIESTA" (big) are tightly packed in bold rounded condensed letters in forest green (#0B4F27), squeezed to fill the beam shape edge to edge. A tiny bubblegum pink (#FF3EA5) "zzz". The word "PODCAST" as the last, smallest row inside the beam. Cream background (#FFF6E6), flat vector, no gradients. Exact spelling.'],
+ ['cruz','La luz de la cruz','La luz baja desde una cruz y forma un haz simétrico. Es la más clara sobre la fe, sin dejar de ser juvenil.',
+  'Logo for a youth Christian podcast "La Santa Siesta": a small forest green cross (#0B4F27) at the top center, with a symmetric trapezoid beam of electric green light (#3EE06A) falling down from it and widening. Inside the beam, "LA" (small), "SANTA" and "SIESTA" (big) tightly packed in bold rounded condensed letters in forest green, squeezed to fill the beam edge to edge. A tiny bubblegum pink (#FF3EA5) "zzz". The word "PODCAST" as the last, smallest row inside the beam. Cream background (#FFF6E6), flat vector. Exact spelling.'],
+ ['mic','Micrófono reflector','El micrófono hace de foco: la voz ilumina el nombre. La más "podcast" de las tres.',
+  'Logo for a youth podcast "La Santa Siesta": a forest green (#0B4F27) podcast microphone tilted at the top left acting like a spotlight, projecting a trapezoid beam of electric green light (#3EE06A) that widens downward to the right. Inside the beam, "LA" (small), "SANTA" and "SIESTA" (big) tightly packed in bold rounded condensed letters in forest green, squeezed to fill the beam. A tiny bubblegum pink (#FF3EA5) "zzz". The word "PODCAST" as the last, smallest row inside the beam. Cream background (#FFF6E6), flat vector. Exact spelling.']
+];
+const esc=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
+const icon=(v)=>logo(v,F,G,F).replace(/<text[\s\S]*<\/text>/,'').replace('viewBox="40 10 360 450"','viewBox="50 20 330 430"');
+document.getElementById('grid').innerHTML=V.map(([v,t,d,pr])=>`<div class="card">
+ <div class="main">${logo(v,F,G,F)}</div>
+ <div class="apps"><div class="dark">${logo(v,F,G,C,C)}</div><div class="av">${icon(v)}</div></div>
+ <h2>${t}</h2><p>${d}</p><p style="font-size:13px">Abajo: sobre verde bosque, y el haz solo como foto de perfil.</p>
+ <details><summary>Prompt para IA</summary><p class="pt">${esc(pr)}</p><button class="cp" type="button">Copiar prompt</button></details></div>`).join('');
+document.addEventListener('click',async e=>{const b=e.target.closest('.cp');if(!b)return;const t=b.previousElementSibling.textContent;
+ try{await navigator.clipboard.writeText(t);b.textContent='¡Copiado!';}catch(_){const r=document.createRange();r.selectNodeContents(b.previousElementSibling);const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Seleccionado: copialo con Ctrl+C';}
+ setTimeout(()=>b.textContent='Copiar prompt',2200);});
+}</script>
+</body></html>
