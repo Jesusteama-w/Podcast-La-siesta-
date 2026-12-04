@@ -19,16 +19,18 @@ create table if not exists public.docs (
   constraint docs_tamano check (pg_column_size(data) < 262144)
 );
 
-create or replace function public.tocar_docs() returns trigger language plpgsql as $$
+create or replace function public.tocar_docs() returns trigger language plpgsql set search_path = '' as $$
 begin new.updated_at := now(); new.por := auth.uid(); return new; end $$;
 drop trigger if exists docs_tocar on public.docs;
 create trigger docs_tocar before insert or update on public.docs for each row execute function public.tocar_docs();
 
 -- 3. ¿La persona que entró está en la lista del equipo?
 create or replace function public.es_miembro() returns boolean
-language sql stable security definer set search_path = public as $$
+language sql stable security definer set search_path = '' as $$
   select exists (select 1 from public.miembros where lower(email) = lower(auth.jwt() ->> 'email'));
 $$;
+revoke execute on function public.es_miembro() from public, anon;
+grant execute on function public.es_miembro() to authenticated;
 
 -- 4. Seguridad: sin estar en la lista no se ve ni se cambia nada.
 alter table public.miembros enable row level security;
