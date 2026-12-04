@@ -236,7 +236,7 @@ function pintarYo() {
   const m = mem(YO), b = $('#btnYo');
   b.innerHTML = m ? `<span class="chip" style="--c:${m.c};background:transparent;color:#fff;padding:0"><i>${m.n[0]}</i>${m.n}</span>` : '¿Quién sos?';
   const a = $('#meetTop'), u = meetGrupo();
-  a.href = u || '#'; a.textContent = u ? 'Entrar a la Meet' : 'Cargar link de Meet';
+  a.href = u || '#'; a.innerHTML = u ? 'Entrar a la Meet' : 'Cargar <span class="solo-pc">link de </span>Meet';
   if (u) { a.target = '_blank'; a.removeAttribute('data-falta'); } else { a.removeAttribute('target'); a.dataset.falta = '1'; }
 }
 
@@ -644,12 +644,13 @@ function vPizarron(forzar) {
   }
   if (forzar || !$('#wbIn') || PZ.subId !== PZ.id) {
     $('#vista').innerHTML = `<div class="cab"><div><h1>Pizarrón</h1><p>Todos ven los cambios en vivo. Compartí esta pestaña en la Meet para presentar.</p></div></div>
-      <div class="wb-bar"><select id="pzSel" aria-label="Pizarrón"></select><button class="btn ghost chico" id="pzNuevo">+ Nuevo</button>
-        <div class="herr" role="group" aria-label="Herramienta">
-          <button class="ic" data-h="lapiz">✏️ Lápiz</button><button class="ic" data-h="nota">🗒 Nota</button><button class="ic" data-h="borrar">⌫ Borrar trazo</button><button class="ic" data-h="mano">✋ Mover</button></div>
-        <div class="pal" role="group" aria-label="Color">${COL_LAPIZ.map(c => `<button data-pc="${c}" style="--sw:${c}" aria-label="Color ${c}"></button>`).join('')}</div>
-        <div class="herr"><button class="ic" data-z="-1" aria-label="Alejar">−</button><button class="ic" data-z="0" aria-label="Ajustar a la pantalla">⤢</button><button class="ic" data-z="1" aria-label="Acercar">+</button></div>
-        <span style="flex:1"></span><button class="btn ghost chico" id="pzLimpiar">Borrar dibujos</button><button class="btn ghost chico" id="pzDel">Borrar pizarrón</button><button class="btn chico" id="pzPres">Presentar</button></div>
+      <div class="wb-bar">
+        <div class="wb-fila"><select id="pzSel" aria-label="Pizarrón"></select><button class="btn ghost chico" id="pzNuevo">+ Nuevo</button>
+          <span class="wb-esp"></span><button class="btn ghost chico" id="pzLimpiar">Limpiar</button><button class="btn ghost chico" id="pzDel">Eliminar</button><button class="btn chico" id="pzPres">Presentar</button></div>
+        <div class="wb-fila"><div class="herr" role="group" aria-label="Herramienta">
+          <button class="ic" data-h="lapiz">✏️ Lápiz</button><button class="ic" data-h="nota">🗒 Nota</button><button class="ic" data-h="borrar">⌫ Goma</button><button class="ic" data-h="mano">✋ Mover</button></div>
+          <div class="pal" role="group" aria-label="Color">${COL_LAPIZ.map(c => `<button data-pc="${c}" style="--sw:${c}" aria-label="Color ${c}"></button>`).join('')}</div>
+          <div class="herr zoom"><button class="ic" data-z="-1" aria-label="Alejar">−</button><button class="ic" data-z="0" aria-label="Ajustar a la pantalla">⤢</button><button class="ic" data-z="1" aria-label="Acercar">+</button></div></div></div>
       <div class="wb-wrap" id="wbWrap"><button class="btn chico" id="pzSalir" hidden style="position:fixed;top:12px;right:12px;z-index:5">Salir de presentar</button>
         <div class="wb" id="wb"><div class="wb-in" id="wbIn"><svg id="wbSvg" viewBox="0 0 1600 1000" aria-hidden="true"></svg><div id="wbNotas"></div></div></div></div>`;
     if (PZ.subId !== PZ.id) {
@@ -792,7 +793,7 @@ document.addEventListener('click', async ev => {
   if (a.id === 'pzPres') return presentar(true);
   if (a.id === 'pzSalir') return presentar(false);
   if (a.id === 'pzLimpiar') {
-    if (!PZ.trazos.length || !(await ask('¿Borrar todos los dibujos de este pizarrón? Las notas quedan.'))) return;
+    if (!PZ.trazos.length || !(await ask('¿Limpiar todos los dibujos de este pizarrón? Las notas quedan.'))) return;
     for (const t of PZ.trazos.slice()) await S.del('pizarras/' + PZ.id + '/trazos', t.id).catch(() => {});
     return;
   }
