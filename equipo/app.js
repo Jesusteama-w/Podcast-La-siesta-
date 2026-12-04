@@ -88,7 +88,7 @@ const S = {
   async init() {
     const url = safeUrl(CFG.supabaseUrl), key = str(CFG.supabaseKey).trim();
     if (url && key) {
-      await cargarScript('vendor/supabase.js');
+      await cargarScript('vendor/supabase.js?v=2.120.0');
       this.sb = window.supabase.createClient(url, key, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } });
       this.local = false;
     } else addEventListener('storage', e => { if (e.key && e.key.startsWith('lss:')) this.avisar(e.key.slice(4)); });
