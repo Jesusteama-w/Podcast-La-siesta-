@@ -30,7 +30,7 @@ const mem = id => M.find(m => m.id === id);
 const chip = id => { const m = mem(id); return m ? `<span class="chip" style="--c:${m.c}"><i>${m.n[0]}</i>${m.n}</span>` : ''; };
 
 const TIPOS = {
-  programa: { n: 'Programa en vivo', c: '#3EE06A' },
+  programa: { n: 'Programa en vivo', c: '#B1D02F' },
   reunion: { n: 'Reunión por Meet', c: '#4A7BE0' },
   grabacion: { n: 'Juntada / grabación', c: '#FF3EA5' },
   otro: { n: 'Otro', c: '#FFD23F' }
