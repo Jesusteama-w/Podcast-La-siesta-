@@ -32,7 +32,7 @@ const chip = id => { const m = mem(id); return m ? `<span class="chip" style="--
 const TIPOS = {
   programa: { n: 'Programa en vivo', c: '#B1D02F' },
   reunion: { n: 'Reunión por Meet', c: '#4A7BE0' },
-  grabacion: { n: 'Juntada / grabación', c: '#FF3EA5' },
+  grabacion: { n: 'Juntada / grabación', c: '#2BB3A3' },
   otro: { n: 'Otro', c: '#FFD23F' }
 };
 const tipoDe = e => (TIPOS[e.tipo] ? e.tipo : 'otro');
@@ -59,7 +59,7 @@ const PLANTILLAS = {
 
 const COL_NOTA = [['#FFFFFF', 'Blanco'], ['#E3F9E8', 'Verde'], ['#FFE3F1', 'Rosa'], ['#E4ECFC', 'Azul'], ['#FFF4C2', 'Amarillo'], ['#FFE8D6', 'Naranja'], ['#EFE8FF', 'Violeta']];
 const COL_POST = ['#FFF08A', '#B8F5C8', '#FFC7E3', '#C9D9FF', '#FFD6B0'];
-const COL_LAPIZ = ['#10301C', '#FF3EA5', '#1FA84A', '#4A7BE0', '#FF8A2A'];
+const COL_LAPIZ = ['#10301C', '#E5484D', '#1FA84A', '#4A7BE0', '#FF8A2A'];
 
 function toast(t) {
   const el = $('#toast'); el.textContent = t; el.classList.add('on');

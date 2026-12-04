@@ -4,7 +4,7 @@
    COLOUR fondo verde muy claro, barra verde bosque, verde eléctrico y rosa como acentos
    TYPE   Lilita One para títulos y marca + Outfit para todo el texto
    LAYOUT barra arriba con secciones; contenido hasta 1240px; en el teléfono todo en una columna */
-:root{color-scheme:light;--F:#0D382C;--F2:#082A20;--G:#B1D02F;--P:#FF3EA5;--C:#FDF2E1;--bg:#F5F6EE;--card:#fff;--line:#D5E6D9;--muted:#4F6B58;--ink:#10301C;--rojo:#C0174F}
+:root{color-scheme:light;--F:#0D382C;--F2:#082A20;--G:#B1D02F;--C:#FDF2E1;--bg:#F5F6EE;--card:#fff;--line:#D5E6D9;--muted:#4F6B58;--ink:#10301C;--rojo:#C0174F}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html,body{margin:0}
@@ -26,7 +26,7 @@ label{display:block;font-weight:600;font-size:14px;margin-bottom:4px;color:var(-
 .btn.verde{background:var(--G);border-color:var(--G);color:var(--F)}
 .btn.rojo{background:var(--rojo);border-color:var(--rojo)}
 .btn.chico{min-height:36px;padding:4px 12px;font-size:14px}
-.btn:focus-visible,a:focus-visible,.ic:focus-visible{outline:3px solid var(--P);outline-offset:2px}
+.btn:focus-visible,a:focus-visible,.ic:focus-visible{outline:3px solid #7A9A14;outline-offset:2px}
 .btn[disabled]{opacity:.5;cursor:not-allowed}
 .ic{width:40px;height:40px;border-radius:10px;border:0;background:transparent;cursor:pointer;display:inline-grid;place-items:center;font-weight:800;color:var(--ink)}
 .ic:hover,.ic.on{background:rgba(11,79,39,.1)}
@@ -48,7 +48,8 @@ label{display:block;font-weight:600;font-size:14px;margin-bottom:4px;color:var(-
 .tabs a.on{background:var(--G);color:var(--F);font-weight:800}
 .yo{display:flex;gap:8px;align-items:center}
 .top .btn.ghost{color:#fff;border-color:rgba(255,255,255,.5)}
-.top .btn.meet{background:var(--P);border-color:var(--P);color:#fff}
+.top .btn.meet{background:var(--G);border-color:var(--G);color:var(--F)}
+.top .btn.meet:hover{background:#C3DE4A}
 @media(max-width:760px){.tabs{order:3;flex-basis:100%}.yo .meet{display:none}}
 .aviso{background:#FFF4C2;color:#5A4500;padding:10px max(3vw,16px);font-size:15px;border-bottom:2px solid #F0DA7A}
 
@@ -102,7 +103,7 @@ main{max-width:1240px;margin:0 auto;padding:clamp(18px,3vw,36px) max(3vw,16px) 8
 .cal .d.fuera{background:#FAFCFA;color:#9DB3A4}
 .cal .d.sel{box-shadow:inset 0 0 0 3px var(--G)}
 .cal .n{font-weight:800;font-size:14px;width:28px;height:28px;display:grid;place-items:center;border-radius:50%}
-.cal .d.hoy .n{background:var(--P);color:#fff}
+.cal .d.hoy .n{background:var(--F);color:var(--C)}
 .ev{font-size:12px;font-weight:800;padding:2px 6px;border-radius:6px;background:var(--c);color:var(--F);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ev.reunion{color:#fff}
 .mas{font-size:12px;color:var(--muted);font-weight:800}
@@ -132,7 +133,7 @@ details.hechas summary{cursor:pointer;font-weight:800;color:var(--muted);min-hei
 .nota:hover{box-shadow:0 4px 14px rgba(11,79,39,.14)}
 .nota h3{font-size:18px;margin-bottom:6px;padding-right:24px}
 .nota p{margin:0;font-size:14px;color:#3B5444;white-space:pre-line;display:-webkit-box;-webkit-line-clamp:8;-webkit-box-orient:vertical;overflow:hidden}
-.nota .pin{position:absolute;top:10px;right:12px;color:var(--P);font-weight:800}
+.nota .pin{position:absolute;top:10px;right:12px;color:var(--F);font-weight:800}
 .nota .pie{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px;font-size:12px;color:var(--muted)}
 .sec{margin:6px 0 10px;font-size:13px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
 
@@ -215,7 +216,7 @@ details.hechas summary{cursor:pointer;font-weight:800;color:var(--muted);min-hei
 .wb-wrap.full{position:fixed;inset:0;z-index:50;height:100vh;border-radius:0;border:0}
 
 /* pantalla de entrada */
-.login{min-height:calc(100vh - 64px);display:grid;place-items:center;padding:24px 16px;background:radial-gradient(circle at 20% 10%,rgba(177,208,47,.28),transparent 50%),radial-gradient(circle at 90% 90%,rgba(255,62,165,.18),transparent 45%)}
+.login{min-height:calc(100vh - 64px);display:grid;place-items:center;padding:24px 16px;background:radial-gradient(circle at 20% 10%,rgba(177,208,47,.28),transparent 50%),radial-gradient(circle at 90% 90%,rgba(13,56,44,.12),transparent 45%)}
 .login-caja{background:#fff;border:2px solid var(--line);border-radius:22px;padding:28px;width:min(400px,100%);box-shadow:0 12px 40px rgba(11,79,39,.12)}
 .login-caja .campo{margin-bottom:12px}
 .logo-login{display:block;width:170px;height:auto;margin:0 auto 10px}
