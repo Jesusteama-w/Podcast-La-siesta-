@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>La Santa Siesta en la grilla</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Lilita+One&family=Montserrat:wght@500;800&family=Outfit:wght@400;600;800&family=Pacifico&family=Press+Start+2P&family=Shrikhand&family=Anton&family=Playfair+Display:ital,wght@1,700&display=swap">
+<style>
+/* VOICE  everyday: una comparación para decidir, clara y directa
+   IDEA   la grilla semanal de Podcafé tal como sale en redes, con nuestro domingo enchufado
+   PICTURE la tira de cinco programas a todo el ancho; el quinto cambia de color al tocar las opciones
+   COLOUR fondo gris cálido neutro; los colores de cada programa mandan
+   TYPE   Lilita One para títulos + Outfit para texto; cada logo con su letra
+   LAYOUT título, tira y botones de color arriba; debajo análisis y recomendación en columnas */
+:root{color-scheme:light;--bg:#F3F1EC;--ink:#1B1B1B;--muted:#5B5853;--ours:#7B2FF7;--ourInk:#fff;--acc:#C6F432}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 'Outfit',system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4.5vw,60px) max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:'Lilita One',sans-serif;font-weight:400;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,4.6vw,52px);margin-bottom:10px}
+h2{font-size:clamp(28px,3.4vw,40px);margin-bottom:12px}
+h3{font-size:22px;margin-bottom:6px}
+.lead{font-size:19px;max-width:66ch;margin:0;color:var(--muted)}
+.strip{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:26px;border-radius:14px;box-shadow:0 2px 0 rgba(0,0,0,.06)}
+.p{flex:1 0 210px;scroll-snap-align:start;display:flex;flex-direction:column;background:var(--c);position:relative}
+.ph{aspect-ratio:1/0.86;position:relative;overflow:hidden}
+.ph svg{position:absolute;inset:0;width:100%;height:100%}
+.bar{display:grid;grid-template-columns:40% 60%;height:58px;background:#fff}
+.day{background:var(--c);color:var(--t,#fff);font:500 12px/1.1 'Montserrat',sans-serif;padding:10px 0 0 14px;clip-path:polygon(0 0,100% 0,82% 100%,0 100%)}
+.day b{display:block;font-weight:800;font-size:15px}
+.lg{display:grid;place-items:center;color:var(--lc,var(--c));padding:0 8px;white-space:nowrap;overflow:hidden}
+.ours{outline:4px solid var(--ink);outline-offset:-4px;z-index:1}
+.ours .tagx{position:absolute;top:10px;right:10px;background:var(--ink);color:#fff;font:800 12px 'Outfit';padding:4px 9px;border-radius:99px}
+.l-tt{font:700 italic 22px/1 'Playfair Display',serif}
+.l-mt{font:9px/1.5 'Press Start 2P',monospace;text-align:center}
+.l-pu{font:800 15px 'Montserrat';letter-spacing:.32em}
+.l-pv{font:24px 'Anton',sans-serif}.l-pv span{color:#F2B632}
+.l-ss{text-align:center;line-height:.9}.l-ss i{display:block;font:normal 13px 'Lilita One';color:var(--ink)}.l-ss b{font:400 25px 'Bagel Fat One',cursive;color:var(--lc)}
+.opts{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;align-items:center}
+.opts span{font-weight:800;margin-right:4px}
+.op{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 16px 8px 8px;border-radius:99px;border:2px solid #CFCAC1;background:#fff;font:600 15px 'Outfit';cursor:pointer;color:var(--ink)}
+.op i{width:28px;height:28px;border-radius:50%;background:var(--sw)}
+.op[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.op:focus-visible{outline:3px solid var(--ours);outline-offset:2px}
+.verdict{margin-top:14px;font-size:17px;max-width:80ch;min-height:3.2em}
+.verdict b{font-weight:800}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:18px}
+.show{background:#fff;border-radius:16px;padding:18px;border-top:10px solid var(--c)}
+.show p{margin:0;font-size:15px;color:var(--muted)}
+.show .k{font-weight:800;color:var(--ink);font-size:14px;margin-top:8px}
+.reco{background:#7B2FF7;color:#fff}
+.reco .in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+@media(max-width:760px){.reco .in{grid-template-columns:minmax(0,1fr)}}
+.reco p{font-size:18px;margin:.5em 0}
+.reco .lead{color:#EDE3FF}
+.sws{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.sw{border-radius:16px;padding:58px 14px 12px;font-size:14px;border:2px solid rgba(255,255,255,.5)}
+.sw b{display:block;font:20px 'Lilita One'}
+.big{background:#fff;border-radius:20px;padding:26px 18px;text-align:center;color:var(--ink);margin-top:14px}
+.big .a{font:28px/1 'Lilita One';color:#1B1B1B}
+.big .b{font:64px/1 'Bagel Fat One',cursive;color:#7B2FF7;-webkit-text-stroke:0}
+.big .b span{color:#FF3EA5}
+.avoid{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:10px}
+.avoid li{padding-left:30px;position:relative}
+.avoid li::before{content:'✕';position:absolute;left:0;font-weight:800;color:#C0262D}
+.ok li::before{content:'✓';color:#2E7D32}
+footer{background:#1B1B1B;color:#ddd;font-size:14px}
+</style></head>
+<body>
+<header class="band"><div class="in">
+ <h1>Violeta: el color que le falta a la grilla de Podcafé</h1>
+ <p class="lead">Los otros cuatro programas ya ocupan rojo, azul, naranja y amarillo. Tocá los colores para ver cómo quedaría nuestro domingo al lado de ellos.</p>
+ <div class="strip" id="strip"></div>
+ <div class="opts" role="group" aria-label="Color de La Santa Siesta"><span>Nuestro color:</span><div id="opts" style="display:contents"></div></div>
+ <p class="verdict" id="verdict" aria-live="polite"></p>
+ <p class="lead" style="font-size:14px">Las siluetas reemplazan las fotos de cada equipo. Los logos de los otros programas están aproximados.</p>
+</div></header>
+
+<section class="band" style="background:#fff"><div class="in">
+ <h2>Qué hace cada programa</h2>
+ <p class="lead" style="margin-bottom:20px">Todos siguen la misma regla: un color fuerte de fondo, foto del equipo y el logo en la franja blanca en ese mismo color. Lo nuestro tiene que seguir esa regla pero con una letra que nadie usa.</p>
+ <div class="cols">
+  <div class="show" style="--c:#9B0A0A;background:#FAF8F5"><h3>Talk Tea · lunes</h3><p>Bordó profundo. Logo en cursiva gruesa.</p><p class="k">Para nosotros: evitar la cursiva como letra principal.</p></div>
+  <div class="show" style="--c:#3A4CF5;background:#FAF8F5"><h3>Mientras Tanto · miércoles</h3><p>Azul eléctrico. Letra pixelada con un joystick: el más gamer.</p><p class="k">Para nosotros: descartar el logo pixel (opción 10).</p></div>
+  <div class="show" style="--c:#EE7F2D;background:#FAF8F5"><h3>La Puesta · viernes</h3><p>Naranja. Mayúsculas finas y separadas, con un trazo.</p><p class="k">Para nosotros: evitar el naranja y el estilo espaciado.</p></div>
+  <div class="show" style="--c:#F2B632;background:#FAF8F5"><h3>La Previa · sábado</h3><p>Amarillo. Condensada gruesa en dos colores.</p><p class="k">Para nosotros: descartar el bloque de póster (opción 4), se parece demasiado.</p></div>
+  <div class="show" style="--c:#DCC7A8;background:#FAF8F5"><h3>La propuesta beige · domingo</h3><p>Beige arena con logo bordó en serif. Elegante, pero queda apagado al lado de los otros cuatro.</p><p class="k">Se ve más de cafetería que de programa adolescente.</p></div>
+ </div>
+</div></section>
+
+<section class="band reco"><div class="in">
+ <div>
+  <h2>Nuestra recomendación</h2>
+  <p class="lead">Violeta eléctrico de fondo, con lima y rosa chicle como acentos, y un logo de letras redondas y gordas.</p>
+  <ul class="avoid ok">
+   <li><b>Es el único color libre que resalta.</b> Es el opuesto del amarillo de La Previa, que va justo antes, así que salta a la vista.</li>
+   <li><b>Es juvenil sin ser infantil.</b> Viene de su primera propuesta ciruela, rosa y lima, pero más brillante para la grilla.</li>
+   <li><b>Letras redondas y gordas</b> (como la opción 3, burbujas, o el sticker del manual): ningún otro programa las usa.</li>
+   <li><b>El texto blanco sobre violeta se lee bien</b>, igual que en los otros programas.</li>
+  </ul>
+  <ul class="avoid" style="margin-top:16px">
+   <li>Beige: en la grilla es el que menos se ve.</li>
+   <li>Pixel, condensada en dos tonos o cursiva: ya son de otros programas.</li>
+  </ul>
+ </div>
+ <div>
+  <div class="sws">
+   <div class="sw" style="background:#7B2FF7"><b>Violeta eléctrico</b>#7B2FF7 · fondo</div>
+   <div class="sw" style="background:#C6F432;color:#1B1B1B"><b>Lima</b>#C6F432 · acento</div>
+   <div class="sw" style="background:#FF3EA5"><b>Rosa chicle</b>#FF3EA5 · acento</div>
+   <div class="sw" style="background:#fff;color:#1B1B1B"><b>Blanco</b>#FFFFFF · franja y texto</div>
+  </div>
+  <div class="big"><div class="a">La Santa</div><div class="b">Sies<span>ta</span></div></div>
+ </div>
+</div></section>
+<footer class="band"><div class="in">Simulación hecha a partir de la grilla de Podcafé que compartieron.</div></footer>
+
+<script>{
+const S=[
+ {c:'#9B0A0A',d:'Lunes',h:'20:30hs',lg:'<span class="l-tt">Talk Tea</span>'},
+ {c:'#3A4CF5',d:'Miércoles',h:'20:30hs',lg:'<span class="l-mt">MIENTRAS<br>TANTO</span>'},
+ {c:'#EE7F2D',d:'Viernes',h:'20:00hs',lg:'<span class="l-pu">LAPUESTA</span>'},
+ {c:'#F2B632',d:'Sábado',h:'08:00hs',lg:'<span class="l-pv" style="color:#1B1B1B">LA<span>PREVIA</span></span>'}
+];
+const O=[
+ {lc:'#7B2FF7',n:'Violeta',c:'#7B2FF7',t:'#fff',v:'<b>Violeta:</b> el único que no se parece a ninguno y es el opuesto del amarillo de al lado. Es el que más resalta.'},
+ {lc:'#E0157A',n:'Rosa chicle',c:'#FF2D8A',t:'#fff',v:'<b>Rosa chicle:</b> resalta mucho y es muy adolescente, pero queda cerca del rojo de Talk Tea.'},
+ {lc:'#4D7A00',n:'Verde lima',c:'#9CD62B',t:'#1B1B1B',v:'<b>Verde lima:</b> nadie lo usa y tiene mucha energía, pero al lado del amarillo se mezcla un poco, y el texto tiene que ir en negro.'},
+ {lc:'#0B8A7E',n:'Turquesa',c:'#10B5A6',t:'#fff',v:'<b>Turquesa:</b> fresco y libre, aunque se lee más tranquilo que juvenil.'},
+ {lc:'#7A1F2B',n:'Beige (propuesta)',c:'#DCC7A8',t:'#1B1B1B',v:'<b>Beige arena:</b> es el que menos se ve. Al lado de cuatro colores fuertes queda apagado y se ve más adulto.'}
+];
+const ppl=(n,seed)=>{let s=seed,r=()=>(s=s*16807%2147483647)/2147483647;let g='';for(let i=0;i<n;i++){const x=(i+.5)/n*100+(r()-.5)*8,h=58+r()*14,w=24+r()*6;g+=`<g fill="rgba(0,0,0,.28)"><ellipse cx="${x}" cy="${100-h+6}" rx="${w*.32}" ry="${w*.38}"/><rect x="${x-w/2}" y="${100-h+15}" width="${w}" height="${h}" rx="${w*.4}"/></g>`;}return `<svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${g}</svg>`;};
+const st=document.getElementById('strip');
+const card=(p,i,ours)=>`<div class="p${ours?' ours':''}" style="--c:${p.c};--t:${p.t||'#fff'};--lc:${p.lc||p.c}">${ours?'<span class="tagx">Nosotros</span>':''}<div class="ph">${ppl(ours?6:[4,3,1,3][i],i*97+11)}</div><div class="bar"><div class="day">${p.d}<b>${p.h}</b></div><div class="lg">${p.lg}</div></div></div>`;
+let cur=0;
+const render=()=>{const o=O[cur];document.documentElement.style.setProperty('--ours',o.c);
+ const us={c:o.c,t:o.t,lc:o.lc,d:'Domingo',h:'¿Hora?',lg:`<span class="l-ss"><i>La Santa</i><b>Siesta</b></span>`};
+ st.innerHTML=S.map((p,i)=>card(p,i,false)).join('')+card(us,4,true);
+ document.getElementById('verdict').innerHTML=o.v;
+ document.querySelectorAll('.op').forEach((b,i)=>b.setAttribute('aria-pressed',i===cur));};
+document.getElementById('opts').innerHTML=O.map((o,i)=>`<button type="button" class="op" style="--sw:${o.c}"><i></i>${o.n}</button>`).join('');
+document.getElementById('opts').addEventListener('click',e=>{const b=e.target.closest('.op');if(!b)return;cur=[...document.querySelectorAll('.op')].indexOf(b);render();});
+render();
+}</script>
+</body></html>
