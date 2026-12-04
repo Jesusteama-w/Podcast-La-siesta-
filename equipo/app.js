@@ -885,3 +885,27 @@ async function entrar() {
   pintarYo(); render(true);
   if (S.local && !YO) abrirYo();
 })();
+
+/* ---------- aviso de versión nueva ----------
+   GitHub Pages tarda unos minutos en mostrar los cambios. Cada 2 minutos la app
+   pregunta por version.json (sin caché) y, si hay una versión más nueva, ofrece recargar. */
+(function vigilarVersion() {
+  const meta = document.querySelector('meta[name="lss-version"]'), mia = meta ? meta.content : '';
+  if (!mia || location.protocol === 'file:') return;
+  let avisado = false;
+  const mirar = async () => {
+    if (avisado || document.hidden) return;
+    try {
+      const r = await fetch('version.json?t=' + Date.now(), { cache: 'no-store' });
+      const v = str((await r.json()).v);
+      if (v && v > mia) {
+        avisado = true;
+        const a = $('#aviso'); a.hidden = false;
+        a.innerHTML = 'Hay una versión nueva de la app. <button class="btn chico" type="button" id="recargar">Actualizar</button>';
+        $('#recargar').onclick = () => location.reload();
+      }
+    } catch (e) { /* sin conexión: se vuelve a probar */ }
+  };
+  setTimeout(mirar, 15000); setInterval(mirar, 120000);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) mirar(); });
+})();
