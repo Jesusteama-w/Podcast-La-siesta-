@@ -1,0 +1,214 @@
+/* VOICE  everyday: la herramienta de trabajo del grupo, clara y con la marca
+   IDEA   la agenda del estudio: calendario, lista de pendientes, notas tipo tarjeta y una pizarra
+   PICTURE la sección abierta es la protagonista: calendario del mes, tarjetas de guiones o el pizarrón
+   COLOUR fondo verde muy claro, barra verde bosque, verde eléctrico y rosa como acentos
+   TYPE   Lilita One para títulos y marca + Outfit para todo el texto
+   LAYOUT barra arriba con secciones; contenido hasta 1240px; en el teléfono todo en una columna */
+:root{color-scheme:light;--F:#0B4F27;--F2:#073D1D;--G:#3EE06A;--P:#FF3EA5;--C:#FFF6E6;--bg:#F3F8F1;--card:#fff;--line:#D5E6D9;--muted:#4F6B58;--ink:#10301C;--rojo:#C0174F}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 'Outfit',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Lilita One',sans-serif;font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(30px,4vw,44px)}
+h2{font-size:24px}
+h3{font-size:19px}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+input,select,textarea{font-size:16px;border:2px solid var(--line);border-radius:10px;padding:9px 11px;background:#fff;width:100%}
+textarea{resize:vertical;min-height:80px}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--G);box-shadow:0 0 0 3px rgba(62,224,106,.3)}
+label{display:block;font-weight:600;font-size:14px;margin-bottom:4px;color:var(--muted)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:8px 16px;border-radius:99px;border:2px solid var(--F);background:var(--F);color:#fff;font-weight:800;font-size:15px;cursor:pointer;text-decoration:none;white-space:nowrap}
+.btn:hover{background:var(--F2)}
+.btn.ghost{background:transparent;color:var(--F)}
+.btn.ghost:hover{background:rgba(11,79,39,.08)}
+.btn.verde{background:var(--G);border-color:var(--G);color:var(--F)}
+.btn.rojo{background:var(--rojo);border-color:var(--rojo)}
+.btn.chico{min-height:36px;padding:4px 12px;font-size:14px}
+.btn:focus-visible,a:focus-visible,.ic:focus-visible{outline:3px solid var(--P);outline-offset:2px}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+.ic{width:40px;height:40px;border-radius:10px;border:0;background:transparent;cursor:pointer;display:inline-grid;place-items:center;font-weight:800;color:var(--ink)}
+.ic:hover,.ic.on{background:rgba(11,79,39,.1)}
+.fila{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.fin{justify-content:flex-end}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}
+.muted{color:var(--muted)}
+.cargando{padding:40px;text-align:center;color:var(--muted)}
+
+/* barra superior */
+.top{position:sticky;top:0;z-index:20;background:var(--F);color:#fff;display:flex;align-items:center;gap:8px 20px;padding:10px max(3vw,16px);flex-wrap:wrap}
+.marca{text-decoration:none;font-family:'Lilita One',sans-serif;font-size:22px;white-space:nowrap}
+.marca .m2{color:var(--P)}
+.marca .m3{font:800 12px 'Outfit';background:var(--G);color:var(--F);padding:2px 8px;border-radius:99px;vertical-align:4px;margin-left:4px}
+.tabs{display:flex;gap:4px;overflow-x:auto;flex:1}
+.tabs a{text-decoration:none;padding:8px 14px;border-radius:99px;font-weight:600;white-space:nowrap;color:#D9F2DF}
+.tabs a:hover{background:rgba(255,255,255,.1)}
+.tabs a.on{background:var(--G);color:var(--F);font-weight:800}
+.yo{display:flex;gap:8px;align-items:center}
+.top .btn.ghost{color:#fff;border-color:rgba(255,255,255,.5)}
+.top .btn.meet{background:var(--P);border-color:var(--P);color:#fff}
+@media(max-width:760px){.tabs{order:3;flex-basis:100%}.yo .meet{display:none}}
+.aviso{background:#FFF4C2;color:#5A4500;padding:10px max(3vw,16px);font-size:15px;border-bottom:2px solid #F0DA7A}
+
+main{max-width:1240px;margin:0 auto;padding:clamp(18px,3vw,36px) max(3vw,16px) 80px}
+.cab{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+.cab p{margin:4px 0 0;color:var(--muted)}
+.panel{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:18px}
+.vacio{border:2px dashed var(--line);border-radius:18px;padding:28px;text-align:center;color:var(--muted)}
+.vacio .btn{margin-top:12px}
+
+/* chips */
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:800;padding:3px 10px 3px 4px;border-radius:99px;background:#EEF5EF;white-space:nowrap}
+.chip i{width:20px;height:20px;border-radius:50%;background:var(--c);color:var(--F);font:12px/20px 'Lilita One';text-align:center;font-style:normal}
+.tipo{display:inline-block;font-size:12px;font-weight:800;padding:2px 9px;border-radius:99px;background:var(--c);color:var(--F)}
+.tipo.reunion{color:#fff}
+
+/* inicio */
+.home{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px}
+@media(max-width:860px){.home{grid-template-columns:minmax(0,1fr)}}
+.prox{background:var(--F);color:#fff;border-radius:22px;padding:24px;position:relative;overflow:hidden}
+.prox h2{font-size:clamp(26px,3.4vw,36px);margin:8px 0 6px}
+.prox .cuando{color:#D9F2DF;font-size:17px}
+.prox .faltan{font:clamp(56px,8vw,88px)/1 'Lilita One';color:var(--G)}
+.prox .faltan small{font:800 18px 'Outfit';color:#fff;margin-left:8px}
+.barra{height:12px;border-radius:99px;background:rgba(255,255,255,.18);overflow:hidden;margin:14px 0 6px}
+.barra b{display:block;height:100%;background:var(--G);border-radius:99px}
+.prox .fila{margin-top:16px}
+.prox .btn.ghost{color:#fff;border-color:rgba(255,255,255,.5)}
+.lista{list-style:none;margin:0;padding:0}
+.lista li{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.lista li:last-child{border-bottom:0}
+.fecha{flex:none;width:54px;text-align:center;border-radius:12px;background:#EEF5EF;padding:4px 0;line-height:1.1}
+.fecha b{display:block;font:22px 'Lilita One'}
+.fecha span{font-size:12px;font-weight:800;text-transform:uppercase;color:var(--muted)}
+.lista .txt{flex:1}
+.lista .txt b{display:block}
+.lista .txt small{color:var(--muted)}
+.lista button.link{background:none;border:0;padding:0;text-align:left;cursor:pointer;font-weight:800}
+.lista button.link:hover{text-decoration:underline}
+
+/* calendario */
+.cal-wrap{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:20px;align-items:start}
+@media(max-width:980px){.cal-wrap{grid-template-columns:minmax(0,1fr)}}
+.cal-nav{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.cal-nav h2{flex:1;text-transform:capitalize}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border:2px solid var(--line);border-radius:16px;overflow:hidden;background:#fff}
+.cal .dn{padding:8px;font-size:13px;font-weight:800;color:var(--muted);text-align:center;background:#EEF5EF;text-transform:capitalize}
+.cal .d{min-height:108px;border-top:1px solid var(--line);border-left:1px solid var(--line);padding:6px;cursor:pointer;text-align:left;background:#fff;border-right:0;border-bottom:0;display:flex;flex-direction:column;gap:3px}
+.cal .d:nth-child(7n+1){border-left:0}
+.cal .d:hover{background:#F6FBF7}
+.cal .d.fuera{background:#FAFCFA;color:#9DB3A4}
+.cal .d.sel{box-shadow:inset 0 0 0 3px var(--G)}
+.cal .n{font-weight:800;font-size:14px;width:28px;height:28px;display:grid;place-items:center;border-radius:50%}
+.cal .d.hoy .n{background:var(--P);color:#fff}
+.ev{font-size:12px;font-weight:800;padding:2px 6px;border-radius:6px;background:var(--c);color:var(--F);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ev.reunion{color:#fff}
+.mas{font-size:12px;color:var(--muted);font-weight:800}
+@media(max-width:600px){.cal .d{min-height:58px;padding:4px}.cal .ev{font-size:0;height:6px;padding:0}.cal .mas{display:none}}
+.leyenda{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+
+/* tareas */
+.filtros{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.filtros button{border:2px solid var(--line);background:#fff;border-radius:99px;padding:6px 12px;min-height:40px;font-weight:600;cursor:pointer}
+.filtros button.on{border-color:var(--F);background:var(--F);color:#fff}
+.tarea{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 12px;background:#fff;border:2px solid var(--line);border-radius:14px;margin-bottom:8px}
+.tarea.hecha .tt{text-decoration:line-through;color:var(--muted)}
+.tarea .tt{font-weight:600}
+.tarea .meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px;color:var(--muted);margin-top:3px}
+.tarea .meta .tarde{color:var(--rojo);font-weight:800}
+.check{width:28px;height:28px;border-radius:8px;border:2px solid var(--F);background:#fff;cursor:pointer;display:grid;place-items:center;color:#fff;font-weight:800;padding:0}
+.check.on{background:var(--G);border-color:var(--G);color:var(--F)}
+.grupo{margin:22px 0 8px;font-size:15px;font-weight:800;color:var(--muted)}
+.nueva{display:grid;grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr)) auto;gap:8px;align-items:end;margin-bottom:18px}
+@media(max-width:760px){.nueva{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.nueva .t1{grid-column:1/-1}}
+details.hechas summary{cursor:pointer;font-weight:800;color:var(--muted);min-height:36px}
+
+/* guiones, estilo tablero de notas */
+.buscar{max-width:420px}
+.notas{columns:4 240px;column-gap:14px}
+.nota{break-inside:avoid;margin:0 0 14px;background:var(--nc,#fff);border:2px solid var(--line);border-radius:14px;padding:14px;cursor:pointer;position:relative;display:block;width:100%;text-align:left}
+.nota:hover{box-shadow:0 4px 14px rgba(11,79,39,.14)}
+.nota h3{font-size:18px;margin-bottom:6px;padding-right:24px}
+.nota p{margin:0;font-size:14px;color:#3B5444;white-space:pre-line;display:-webkit-box;-webkit-line-clamp:8;-webkit-box-orient:vertical;overflow:hidden}
+.nota .pin{position:absolute;top:10px;right:12px;color:var(--P);font-weight:800}
+.nota .pie{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px;font-size:12px;color:var(--muted)}
+.sec{margin:6px 0 10px;font-size:13px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+
+/* editor de guion */
+.editor{position:fixed;inset:0;z-index:40;background:rgba(7,61,29,.55);display:grid;place-items:center;padding:12px}
+.ed{background:var(--ec,#fff);width:min(980px,100%);height:min(92vh,100%);border-radius:20px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+.ed-top{display:flex;gap:8px;align-items:center;padding:12px 14px 6px}
+.ed-top input{font:24px 'Lilita One',sans-serif;border:0;background:transparent;padding:6px}
+.ed-top input:focus{box-shadow:none;background:rgba(255,255,255,.6)}
+.barra-ed{display:flex;flex-wrap:wrap;gap:2px;padding:6px 10px;border-block:1px solid rgba(11,79,39,.15);background:rgba(255,255,255,.55)}
+.barra-ed .sep{width:1px;background:rgba(11,79,39,.2);margin:6px 4px}
+.barra-ed .ic{width:38px;height:38px;font-size:15px}
+.barra-ed .sw{width:22px;height:22px;border-radius:50%;border:2px solid rgba(0,0,0,.15)}
+.texto{flex:1;overflow:auto;padding:18px 22px 40px;font-size:17px;line-height:1.6;outline:none}
+.texto h1{font-size:30px;margin:14px 0 6px}
+.texto h2{font-size:23px;margin:14px 0 4px;color:var(--F)}
+.texto h3{font-size:19px;margin:10px 0 4px}
+.texto p,.texto div{margin:0 0 6px}
+.texto blockquote{margin:8px 0;padding:6px 14px;border-left:4px solid var(--G);background:rgba(62,224,106,.1);border-radius:0 8px 8px 0}
+.texto mark{background:#FFF08A;padding:0 2px;border-radius:3px}
+.texto ul.chk{list-style:none;padding-left:4px}
+.texto ul.chk>li{position:relative;padding-left:32px;margin:4px 0;cursor:default}
+.texto ul.chk>li::before{content:'';position:absolute;left:0;top:4px;width:20px;height:20px;border:2px solid var(--F);border-radius:6px;background:#fff;cursor:pointer}
+.texto ul.chk>li.done{text-decoration:line-through;color:var(--muted)}
+.texto ul.chk>li.done::before{background:var(--G);border-color:var(--G);box-shadow:inset 0 0 0 3px #fff}
+.texto:empty::before{content:'Escribí el guion acá…';color:#8AA393}
+.ed-pie{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:10px 14px;border-top:1px solid rgba(11,79,39,.15);background:rgba(255,255,255,.55)}
+.ed-pie select{width:auto;max-width:240px;padding:6px 8px}
+.ed-pie .estado{margin-left:auto;font-size:13px;color:var(--muted)}
+.colores{display:flex;gap:4px}
+.colores button{width:28px;height:28px;border-radius:50%;border:2px solid rgba(0,0,0,.15);cursor:pointer;background:var(--sw)}
+.colores button.on{outline:3px solid var(--F);outline-offset:1px}
+.cambio{background:#FFF4C2;padding:8px 14px;font-size:14px;display:flex;gap:10px;align-items:center}
+
+/* pizarrón */
+.wb-bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:10px}
+.wb-bar select{width:auto;min-width:180px}
+.herr{display:flex;gap:2px;background:#fff;border:2px solid var(--line);border-radius:12px;padding:3px}
+.herr .ic{width:auto;padding:0 10px;font-size:14px}
+.pal{display:flex;gap:4px;align-items:center}
+.pal button{width:28px;height:28px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 2px var(--line);background:var(--sw);cursor:pointer}
+.pal button.on{box-shadow:0 0 0 3px var(--F)}
+.wb-wrap{background:#fff;border:2px solid var(--line);border-radius:16px;overflow:auto;height:min(70vh,760px);position:relative;touch-action:none}
+.wb-wrap:fullscreen{height:100vh;border-radius:0}
+.wb{position:relative}
+.wb-in{position:absolute;left:0;top:0;width:1600px;height:1000px;transform-origin:0 0;background-image:radial-gradient(circle,#D5E6D9 1.2px,transparent 1.6px);background-size:28px 28px}
+.wb-in svg{position:absolute;inset:0;width:1600px;height:1000px}
+.wb-in path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.wb-in.borrar path{cursor:crosshair}
+.wb-in.borrar path:hover{opacity:.4}
+.post{position:absolute;width:210px;min-height:150px;background:var(--nc);border-radius:6px;box-shadow:0 6px 14px rgba(0,0,0,.14);display:flex;flex-direction:column}
+.post .asa{height:26px;cursor:grab;display:flex;justify-content:flex-end;align-items:center;padding:0 4px;background:rgba(0,0,0,.06);border-radius:6px 6px 0 0}
+.post .asa button{border:0;background:none;cursor:pointer;font-weight:800;width:26px;height:26px}
+.post textarea{flex:1;border:0;background:transparent;font:600 16px/1.35 'Outfit';resize:none;min-height:120px;padding:8px 10px}
+.post textarea:focus{box-shadow:none}
+
+/* diálogos */
+.dlg{border:0;border-radius:20px;padding:22px;width:min(560px,calc(100vw - 24px));max-height:calc(100vh - 24px);color:var(--ink)}
+.dlg.ancho{width:min(860px,calc(100vw - 24px))}
+.dlg.chico{width:min(400px,calc(100vw - 24px))}
+.dlg::backdrop{background:rgba(7,61,29,.55)}
+.dlg h2{margin-bottom:14px}
+.dlg .campo{margin-bottom:12px}
+.miembros{display:flex;flex-wrap:wrap;gap:6px}
+.miembros label{display:inline-flex;align-items:center;gap:6px;border:2px solid var(--line);border-radius:99px;padding:4px 12px 4px 4px;cursor:pointer;margin:0;color:var(--ink);font-weight:600;min-height:40px}
+.miembros input{width:auto;accent-color:var(--F)}
+.miembros i{width:26px;height:26px;border-radius:50%;background:var(--c);font:14px/26px 'Lilita One';text-align:center;font-style:normal;color:var(--F)}
+.crono .r{display:grid;grid-template-columns:110px minmax(0,1fr) 140px 40px;gap:6px;margin-bottom:6px}
+@media(max-width:600px){.crono .r{grid-template-columns:90px minmax(0,1fr) 40px}.crono .r select{grid-column:2}}
+.bloque{border-top:2px solid var(--line);padding-top:14px;margin-top:16px}
+.bloque h3{margin-bottom:8px}
+.soy{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.soy button{border:3px solid var(--line);background:#fff;border-radius:16px;padding:12px 6px;cursor:pointer;font-weight:800;display:flex;flex-direction:column;align-items:center;gap:6px;min-height:44px}
+.soy button i{width:48px;height:48px;border-radius:50%;background:var(--c);font:26px/48px 'Lilita One';font-style:normal;color:var(--F)}
+.soy button.on{border-color:var(--F)}
+
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%) translateY(120px);background:var(--F);color:#fff;padding:12px 18px;border-radius:12px;font-weight:600;z-index:60;transition:transform .25s;max-width:calc(100vw - 32px)}
+.toast.on{transform:translateX(-50%)}
+@media(prefers-reduced-motion:reduce){.toast{transition:none}}
+.wb-wrap.full{position:fixed;inset:0;z-index:50;height:100vh;border-radius:0;border:0}

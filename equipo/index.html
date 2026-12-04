@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>La Santa Siesta: equipo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Outfit:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header class="top">
+ <a class="marca" href="#inicio"><span class="m1">La Santa</span> <span class="m2">Siesta</span> <span class="m3">equipo</span></a>
+ <nav class="tabs" aria-label="Secciones">
+  <a href="#inicio" data-v="inicio">Inicio</a>
+  <a href="#calendario" data-v="calendario">Calendario</a>
+  <a href="#tareas" data-v="tareas">Tareas</a>
+  <a href="#guiones" data-v="guiones">Guiones</a>
+  <a href="#pizarron" data-v="pizarron">Pizarrón</a>
+ </nav>
+ <div class="yo">
+  <a class="btn meet" id="meetTop" href="#" target="_blank" rel="noopener">Entrar a la Meet</a>
+  <button class="btn ghost" id="btnYo" type="button">¿Quién sos?</button>
+ </div>
+</header>
+<div class="aviso" id="aviso" hidden></div>
+<main id="vista" tabindex="-1"><p class="cargando">Cargando…</p></main>
+
+<!-- Diálogos -->
+<dialog id="dlgEvento" class="dlg ancho"></dialog>
+<dialog id="dlgYo" class="dlg"></dialog>
+<dialog id="dlgAsk" class="dlg chico"><p id="askTxt"></p><div class="fila fin"><button class="btn ghost" id="askNo" type="button">Cancelar</button><button class="btn rojo" id="askSi" type="button">Sí, borrar</button></div></dialog>
+
+<div class="editor" id="editor" hidden></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="app.js"></script>
+</body></html>
